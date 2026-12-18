@@ -1,0 +1,3150 @@
+openapi: 3.1.0
+info:
+  title: BankingLab • Dịch vụ mở tài khoản và đối chiếu
+  version: 0.2.0
+  description: Hợp đồng mô phỏng R1. Phân vùng theo x-provider. Dữ liệu tổng hợp. Không kết nối ngân hàng thật.
+servers:
+- url: https://bankinglab.invalid/v1
+paths:
+  /applications/{appId}/openings:
+    post:
+      operationId: A01
+      summary: Tiếp nhận nhu cầu mở
+      x-provider: ACC
+      x-caller: HSO
+      description: Lần đầu trả 202. Gửi lại cùng nội dung trả 200 và trạng thái mới nhất theo quyền. Không trả số
+        tài khoản cho HSO.
+      parameters:
+      - name: appId
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 36
+        example: HS-0007
+      - name: X-Trace-Id
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 48
+        example: TRACE-A01
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 64
+        example: REQ-A01-007
+      responses:
+        '202':
+          description: Tiếp nhận bất đồng bộ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ack'
+              example:
+                appId: HS-0007
+                version: 2
+                product: CASA-VND
+                status: PROCESSING
+                updatedAt: '2026-12-17T09:00:00+07:00'
+                messageCode: ACC-M05
+                nextAction: WAIT
+        '200':
+          description: Đã xử lý lời gọi
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ack'
+        '400':
+          description: Đầu vào không hợp lệ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Chưa xác thực
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Không có quyền
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: DENIED
+                messageCode: ACC-M09
+                retryable: false
+                traceId: TRACE-A01
+        '404':
+          description: Không thấy tài nguyên trong phạm vi
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Xung đột
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Không đạt điều kiện nghiệp vụ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Quá giới hạn
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Dịch vụ gián đoạn
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: Lỗi chưa phân loại
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Open'
+            example:
+              version: 2
+              submissionRef: SB-007
+  /applications/{appId}/opening:
+    get:
+      operationId: A02
+      summary: Tra cứu hồ sơ của chủ thể
+      x-provider: ACC
+      x-caller: Ứng dụng
+      description: Chỉ chủ hồ sơ đã xác thực. Dùng A15 để giải số khi đủ quyền. Không gọi lệnh ghi.
+      parameters:
+      - name: appId
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 36
+        example: HS-0007
+      - name: X-Trace-Id
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 48
+        example: TRACE-A02
+      responses:
+        '200':
+          description: Đã xử lý lời gọi
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Snapshot'
+              example:
+                appId: HS-0007
+                version: 2
+                product: CASA-VND
+                status: OPENED
+                updatedAt: '2026-12-17T09:19:00+07:00'
+                messageCode: ACC-M14
+                nextAction: VIEW_ACCOUNT
+                account:
+                  accountName: KHACH HANG MAU
+                  currency: VND
+                  dailyLimit: 5000000
+                  effectiveOn: '2026-12-18'
+                  openedAt: '2026-12-17T09:01:52+07:00'
+                  number: '000000000007'
+                detailStatus: READY
+        '400':
+          description: Đầu vào không hợp lệ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Chưa xác thực
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Không có quyền
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: DENIED
+                messageCode: ACC-M09
+                retryable: false
+                traceId: TRACE-A02
+        '404':
+          description: Không thấy tài nguyên trong phạm vi
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Xung đột
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Không đạt điều kiện nghiệp vụ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Quá giới hạn
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Dịch vụ gián đoạn
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: Lỗi chưa phân loại
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /core/customer-checks:
+    post:
+      operationId: A03
+      summary: Đối chiếu CIF và sản phẩm
+      x-provider: Core
+      x-caller: ACC
+      description: Tác vụ đọc. Core giải proofRef để so số định danh, họ tên chuẩn hóa và ngày sinh. Không nhận
+        họ tên tự nhập.
+      parameters:
+      - name: X-Trace-Id
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 48
+        example: TRACE-A03
+      responses:
+        '200':
+          description: Đã xử lý lời gọi
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Match'
+              example:
+                appId: HS-0007
+                version: 2
+                subjectId: SUB-007
+                product: CASA-VND
+                checkRef: CK-07
+                validTo: '2026-12-17T09:02:10+07:00'
+                matchCode: ONE
+                cifId: CF-007
+                productState: ABSENT
+        '400':
+          description: Đầu vào không hợp lệ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Chưa xác thực
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Không có quyền
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: DENIED
+                messageCode: ACC-M09
+                retryable: false
+                traceId: TRACE-A03
+        '404':
+          description: Không thấy tài nguyên trong phạm vi
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Xung đột
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Không đạt điều kiện nghiệp vụ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Quá giới hạn
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Dịch vụ gián đoạn
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: Lỗi chưa phân loại
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Lookup'
+            example:
+              appId: HS-0007
+              version: 2
+              subjectId: SUB-007
+              product: CASA-VND
+              proofRef: PR-007
+  /core/customers:
+    post:
+      operationId: A04
+      summary: Tạo CIF duy nhất
+      x-provider: Core
+      x-caller: ACC
+      description: Chỉ sau NONE có căn cứ. Core kiểm tra trùng theo định danh khi ghi. 202 chỉ thể hiện đang xử
+        lý.
+      parameters:
+      - name: X-Trace-Id
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 48
+        example: TRACE-A04
+      responses:
+        '200':
+          description: Đã xử lý lời gọi
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Event'
+                - properties:
+                    kind:
+                      const: CIF
+                    outcome:
+                      enum:
+                      - POSTED
+                      - NO_WRITE
+              example:
+                appId: HS-0008
+                version: 2
+                subjectId: SUB-008
+                product: CASA-VND
+                cmdId: CI-008
+                eventId: EV-008
+                kind: CIF
+                observedAt: '2026-12-17T09:01:02+07:00'
+                outcome: POSTED
+                proofRef: PF-008
+                cifId: CF-008
+        '202':
+          description: Tiếp nhận bất đồng bộ
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Event'
+                - properties:
+                    kind:
+                      const: CIF
+                    outcome:
+                      enum:
+                      - PENDING
+              example:
+                appId: HS-0008
+                version: 2
+                subjectId: SUB-008
+                product: CASA-VND
+                cmdId: CI-008
+                eventId: EV-ACK-8
+                kind: CIF
+                observedAt: '2026-12-17T09:01:02+07:00'
+                outcome: PENDING
+        '400':
+          description: Đầu vào không hợp lệ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Chưa xác thực
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Không có quyền
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: DENIED
+                messageCode: ACC-M09
+                retryable: false
+                traceId: TRACE-A04
+        '404':
+          description: Không thấy tài nguyên trong phạm vi
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Xung đột
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Không đạt điều kiện nghiệp vụ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Quá giới hạn
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Dịch vụ gián đoạn
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: Lỗi chưa phân loại
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateCif'
+            example:
+              appId: HS-0008
+              version: 2
+              subjectId: SUB-008
+              product: CASA-VND
+              proofRef: PR-008
+              cmdId: CI-008
+              checkRef: CK-08
+  /core/accounts:
+    post:
+      operationId: A05
+      summary: Mở tài khoản theo CIF
+      x-provider: Core
+      x-caller: ACC
+      description: Core kiểm tra lại điều kiện tại thời điểm ghi. Bắt buộc CIF và mã kiểm tra còn hạn. Mọi lần gửi
+        cùng cmdId phải cùng nội dung.
+      parameters:
+      - name: X-Trace-Id
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 48
+        example: TRACE-A05
+      responses:
+        '200':
+          description: Đã xử lý lời gọi
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Event'
+                - properties:
+                    kind:
+                      const: OPEN
+                    outcome:
+                      enum:
+                      - POSTED
+                      - NO_WRITE
+              example:
+                eventId: EV-007
+                cmdId: MO-007
+                kind: OPEN
+                appId: HS-0007
+                version: 2
+                subjectId: SUB-007
+                product: CASA-VND
+                outcome: POSTED
+                observedAt: '2026-12-17T09:01:52+07:00'
+                cifId: CF-007
+                proofRef: PF-007
+                account:
+                  accountId: AC-007
+                  numberRef: VA-007
+                  accountName: KHACH HANG MAU
+                  currency: VND
+                  dailyLimit: 5000000
+                  effectiveOn: '2026-12-18'
+                  openedAt: '2026-12-17T09:01:52+07:00'
+        '202':
+          description: Tiếp nhận bất đồng bộ
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Event'
+                - properties:
+                    kind:
+                      const: OPEN
+                    outcome:
+                      enum:
+                      - PENDING
+              example:
+                eventId: EV-ACK-7
+                cmdId: MO-007
+                kind: OPEN
+                appId: HS-0007
+                version: 2
+                subjectId: SUB-007
+                product: CASA-VND
+                outcome: PENDING
+                observedAt: '2026-12-17T09:01:52+07:00'
+                cifId: CF-007
+        '400':
+          description: Đầu vào không hợp lệ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Chưa xác thực
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Không có quyền
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: DENIED
+                messageCode: ACC-M09
+                retryable: false
+                traceId: TRACE-A05
+        '404':
+          description: Không thấy tài nguyên trong phạm vi
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Xung đột
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Không đạt điều kiện nghiệp vụ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Quá giới hạn
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Dịch vụ gián đoạn
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: Lỗi chưa phân loại
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateAccount'
+            example:
+              appId: HS-0007
+              version: 2
+              subjectId: SUB-007
+              product: CASA-VND
+              proofRef: PR-007
+              cmdId: MO-007
+              checkRef: CK-07
+              cifId: CF-007
+  /core/commands/{cmdId}:
+    get:
+      operationId: A06
+      summary: Tra cứu theo mã lệnh gốc
+      x-provider: Core
+      x-caller: ACC
+      description: GET kèm kind. Không tìm thấy hoặc HTTP 404 không chứng minh lệnh chưa ghi. Kết quả đủ bằng chứng
+        mới giải tỏa khóa.
+      parameters:
+      - name: cmdId
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 36
+        example: MO-007
+      - name: X-Trace-Id
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 48
+        example: TRACE-A06
+      - name: kind
+        in: query
+        required: true
+        schema:
+          type: string
+          enum:
+          - CIF
+          - OPEN
+        example: OPEN
+      responses:
+        '200':
+          description: Đã xử lý lời gọi
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Event'
+              example:
+                eventId: EV-LOOK-1
+                cmdId: MO-007
+                kind: OPEN
+                appId: HS-0007
+                version: 2
+                subjectId: SUB-007
+                product: CASA-VND
+                outcome: NOT_FOUND
+                observedAt: '2026-12-17T09:04:01+07:00'
+                cifId: CF-007
+        '400':
+          description: Đầu vào không hợp lệ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Chưa xác thực
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Không có quyền
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: DENIED
+                messageCode: ACC-M09
+                retryable: false
+                traceId: TRACE-A06
+        '404':
+          description: Không thấy tài nguyên trong phạm vi
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Xung đột
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Không đạt điều kiện nghiệp vụ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Quá giới hạn
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Dịch vụ gián đoạn
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: Lỗi chưa phân loại
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /operations/commands:
+    get:
+      operationId: A07
+      summary: Danh sách việc được phép xem
+      x-provider: ACC
+      x-caller: KYC, Core, lịch
+      description: Chỉ việc được giao hoặc đúng phạm vi dịch vụ. Lọc theo unknownAt. Mặc định việc chưa đóng, 20
+        dòng, sắp xếp dueAt và cmdId tăng dần.
+      parameters:
+      - name: X-Trace-Id
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 48
+        example: TRACE-A07
+      - name: kind
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - CIF
+          - OPEN
+      - name: stage
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - WAIT
+          - ESCALATED
+          - CLOSED
+      - name: overdue
+        in: query
+        required: false
+        schema:
+          type: boolean
+      - name: cmdId
+        in: query
+        required: false
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 36
+      - name: appId
+        in: query
+        required: false
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 36
+      - name: fromTime
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date-time
+      - name: toTime
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date-time
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 128
+      responses:
+        '200':
+          description: Đã xử lý lời gọi
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Queue'
+              example:
+                items:
+                - appId: HS-0007
+                  cmdId: MO-007
+                  kind: OPEN
+                  stage: WAIT
+                  ownerId: KYC-08
+                  team: KYC
+                  unknownAt: '2026-12-17T09:02:00+07:00'
+                  dueAt: '2026-12-17T09:17:00+07:00'
+                  rev: 3
+                  hold: false
+                  nextAt: '2026-12-17T09:07:00+07:00'
+        '400':
+          description: Đầu vào không hợp lệ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Chưa xác thực
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Không có quyền
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: DENIED
+                messageCode: ACC-M09
+                retryable: false
+                traceId: TRACE-A07
+        '404':
+          description: Không thấy tài nguyên trong phạm vi
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Xung đột
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Không đạt điều kiện nghiệp vụ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Quá giới hạn
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Dịch vụ gián đoạn
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: Lỗi chưa phân loại
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /operations/commands/{cmdId}:
+    get:
+      operationId: A08
+      summary: Xem việc và lịch sử đối chiếu
+      x-provider: ACC
+      x-caller: KYC, Core, lịch
+      description: Giới hạn tổng số sự kiện và lượt tra trong một trang theo thời gian giảm dần. Che CIF, bỏ tham
+        chiếu bằng chứng nếu thiếu quyền.
+      parameters:
+      - name: cmdId
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 36
+        example: MO-007
+      - name: X-Trace-Id
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 48
+        example: TRACE-A08
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 128
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      responses:
+        '200':
+          description: Đã xử lý lời gọi
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Detail'
+              example:
+                task:
+                  appId: HS-0007
+                  cmdId: MO-007
+                  kind: OPEN
+                  stage: WAIT
+                  ownerId: KYC-08
+                  team: KYC
+                  unknownAt: '2026-12-17T09:02:00+07:00'
+                  dueAt: '2026-12-17T09:17:00+07:00'
+                  rev: 3
+                  hold: false
+                  nextAt: '2026-12-17T09:07:00+07:00'
+                version: 2
+                state: S4
+                product: CASA-VND
+                seq: 1
+                status: UNKNOWN
+                sentAt: '2026-12-17T09:01:50+07:00'
+                maskedCif: '***007'
+                probes:
+                - probeId: TR-007-1
+                  triggerBy: TIMER
+                  actorId: ACC-SVC
+                  reason: FOLLOW_UP
+                  startedAt: '2026-12-17T09:04:00+07:00'
+                  endedAt: '2026-12-17T09:04:01+07:00'
+                  result: NOT_FOUND
+                events:
+                - eventId: EV-LOOK-1
+                  source: QUERY
+                  outcome: NOT_FOUND
+                  observedAt: '2026-12-17T09:04:01+07:00'
+                  receivedAt: '2026-12-17T09:04:01+07:00'
+                  verdict: WAIT
+        '400':
+          description: Đầu vào không hợp lệ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Chưa xác thực
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Không có quyền
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: DENIED
+                messageCode: ACC-M09
+                retryable: false
+                traceId: TRACE-A08
+        '404':
+          description: Không thấy tài nguyên trong phạm vi
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Xung đột
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Không đạt điều kiện nghiệp vụ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Quá giới hạn
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Dịch vụ gián đoạn
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: Lỗi chưa phân loại
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /operations/commands/{cmdId}/checks:
+    post:
+      operationId: A09
+      summary: Nhận yêu cầu tra cứu
+      x-provider: ACC
+      x-caller: KYC, Core, lịch
+      description: 202 đã xếp lượt tra. 200 trả lượt đang chạy hoặc yêu cầu lặp. Lấy kết quả qua A08. Không cho
+        người dùng chọn cmdId thay thế.
+      parameters:
+      - name: cmdId
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 36
+        example: MO-007
+      - name: X-Trace-Id
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 48
+        example: TRACE-A09
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 64
+        example: REQ-A09-007
+      responses:
+        '202':
+          description: Tiếp nhận bất đồng bộ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CheckResult'
+              example:
+                probeId: TR-007-2
+                cmdId: MO-007
+                rev: 4
+                joined: false
+        '200':
+          description: Đã xử lý lời gọi
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CheckResult'
+        '400':
+          description: Đầu vào không hợp lệ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Chưa xác thực
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Không có quyền
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: DENIED
+                messageCode: ACC-M09
+                retryable: false
+                traceId: TRACE-A09
+        '404':
+          description: Không thấy tài nguyên trong phạm vi
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Xung đột
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Không đạt điều kiện nghiệp vụ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Quá giới hạn
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Dịch vụ gián đoạn
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: Lỗi chưa phân loại
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Check'
+            example:
+              expectedRev: 3
+              reason: FOLLOW_UP
+  /operations/commands/{cmdId}/escalations:
+    post:
+      operationId: A10
+      summary: Chuyển cấp một lần
+      x-provider: ACC
+      x-caller: KYC, lịch
+      description: Đủ 15 phút hoặc có xung đột đã ghi nhận. Dùng lại phiếu đã có. Bộ định thời hoạt động độc lập
+        với lượt tra.
+      parameters:
+      - name: cmdId
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 36
+        example: MO-007
+      - name: X-Trace-Id
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 48
+        example: TRACE-A10
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 64
+        example: REQ-A10-007
+      responses:
+        '200':
+          description: Đã xử lý lời gọi
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Work'
+              example:
+                appId: HS-0007
+                cmdId: MO-007
+                kind: OPEN
+                stage: ESCALATED
+                ownerId: CORE-Q
+                team: CORE
+                unknownAt: '2026-12-17T09:02:00+07:00'
+                dueAt: '2026-12-17T09:17:00+07:00'
+                rev: 8
+                hold: false
+                nextAt: '2026-12-17T09:32:00+07:00'
+                ticket: TK-007
+                escalatedAt: '2026-12-17T09:17:00+07:00'
+        '400':
+          description: Đầu vào không hợp lệ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Chưa xác thực
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Không có quyền
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: DENIED
+                messageCode: ACC-M09
+                retryable: false
+                traceId: TRACE-A10
+        '404':
+          description: Không thấy tài nguyên trong phạm vi
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Xung đột
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Không đạt điều kiện nghiệp vụ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Quá giới hạn
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Dịch vụ gián đoạn
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: Lỗi chưa phân loại
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Escalate'
+            example:
+              expectedRev: 7
+              reason: SLA
+  /core-events:
+    post:
+      operationId: A11
+      summary: Nhận kết quả đến muộn
+      x-provider: ACC
+      x-caller: Core
+      description: Xác thực nguồn Core. Chỉ xác nhận đã nhận sau khi lưu bền vững. Chính sách chống lặp áp dụng
+        theo eventId và cmdId.
+      parameters:
+      - name: X-Trace-Id
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 48
+        example: TRACE-A11
+      responses:
+        '200':
+          description: Đã xử lý lời gọi
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Accepted'
+              example:
+                eventId: EV-007
+                result: APPLIED
+        '400':
+          description: Đầu vào không hợp lệ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Chưa xác thực
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Không có quyền
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: DENIED
+                messageCode: ACC-M09
+                retryable: false
+                traceId: TRACE-A11
+        '404':
+          description: Không thấy tài nguyên trong phạm vi
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Xung đột
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Không đạt điều kiện nghiệp vụ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Quá giới hạn
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Dịch vụ gián đoạn
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: Lỗi chưa phân loại
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Event'
+            example:
+              eventId: EV-007
+              cmdId: MO-007
+              kind: OPEN
+              appId: HS-0007
+              version: 2
+              subjectId: SUB-007
+              product: CASA-VND
+              outcome: POSTED
+              observedAt: '2026-12-17T09:01:52+07:00'
+              cifId: CF-007
+              proofRef: PF-007
+              account:
+                accountId: AC-007
+                numberRef: VA-007
+                accountName: KHACH HANG MAU
+                currency: VND
+                dailyLimit: 5000000
+                effectiveOn: '2026-12-18'
+                openedAt: '2026-12-17T09:01:52+07:00'
+  /notices:
+    post:
+      operationId: A12
+      summary: Bàn giao thông báo
+      x-provider: NTF
+      x-caller: ACC
+      description: NTF chống trùng theo noticeId. 200 khi đã nhận trước đó. Kết quả chuyển phát do NTF quản lý.
+      parameters:
+      - name: X-Trace-Id
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 48
+        example: TRACE-A12
+      responses:
+        '202':
+          description: Tiếp nhận bất đồng bộ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Handoff'
+              example:
+                noticeId: NT-007
+                status: ACCEPTED
+        '200':
+          description: Đã xử lý lời gọi
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Handoff'
+        '400':
+          description: Đầu vào không hợp lệ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Chưa xác thực
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Không có quyền
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: DENIED
+                messageCode: ACC-M09
+                retryable: false
+                traceId: TRACE-A12
+        '404':
+          description: Không thấy tài nguyên trong phạm vi
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Xung đột
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Không đạt điều kiện nghiệp vụ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Quá giới hạn
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Dịch vụ gián đoạn
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: Lỗi chưa phân loại
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SendNotice'
+            example:
+              noticeId: NT-007
+              appId: HS-0007
+              rev: 6
+              template: OPENED
+              recipientRef: RC-007
+  /applications/{appId}/review-results:
+    post:
+      operationId: A13
+      summary: Tiếp nhận kết luận hoặc yêu cầu hủy
+      x-provider: ACC
+      x-caller: REV, HSO
+      description: REV xử lý S6. HSO chỉ gửi CANCEL trước lệnh đầu. Không cho nhập số tài khoản hoặc chuyển trực
+        tiếp sang S5.
+      parameters:
+      - name: appId
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 36
+        example: HS-0009
+      - name: X-Trace-Id
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 48
+        example: TRACE-A13
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 64
+        example: REQ-A13-007
+      responses:
+        '200':
+          description: Đã xử lý lời gọi
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReviewResult'
+              example:
+                appId: HS-0009
+                rev: 6
+                state: S0
+        '400':
+          description: Đầu vào không hợp lệ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Chưa xác thực
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Không có quyền
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: DENIED
+                messageCode: ACC-M09
+                retryable: false
+                traceId: TRACE-A13
+        '404':
+          description: Không thấy tài nguyên trong phạm vi
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Xung đột
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Không đạt điều kiện nghiệp vụ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Quá giới hạn
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Dịch vụ gián đoạn
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: Lỗi chưa phân loại
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Review'
+            example:
+              expectedRev: 5
+              version: 3
+              submissionRef: SB-009-3
+              reviewRef: RV-009
+              decision: RESUME
+  /eligibility/evaluations:
+    post:
+      operationId: A14
+      summary: Kiểm tra bằng chứng đã nộp
+      x-provider: HSO / REV
+      x-caller: ACC
+      description: Đọc nguồn HSO, IDV, REV. Chỉ PASS đúng phiên bản, đủ bằng chứng mới được kiểm tra tiếp. Kiểm
+        tra lại trước mỗi lệnh ghi.
+      parameters:
+      - name: X-Trace-Id
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 48
+        example: TRACE-A14
+      responses:
+        '200':
+          description: Đã xử lý lời gọi
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GateResult'
+              example:
+                appId: HS-0007
+                version: 2
+                subjectId: SUB-007
+                product: CASA-VND
+                proofRef: PR-007
+                decision: PASS
+                validTo: '2026-12-17T09:30:00+07:00'
+                reviewRequired: false
+                recipientRef: RC-007
+                reason: CLEARED
+        '400':
+          description: Đầu vào không hợp lệ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Chưa xác thực
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Không có quyền
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: DENIED
+                messageCode: ACC-M09
+                retryable: false
+                traceId: TRACE-A14
+        '404':
+          description: Không thấy tài nguyên trong phạm vi
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Xung đột
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Không đạt điều kiện nghiệp vụ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Quá giới hạn
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Dịch vụ gián đoạn
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: Lỗi chưa phân loại
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Evaluate'
+            example:
+              appId: HS-0007
+              version: 2
+              submissionRef: SB-007
+  /vault/account-numbers:
+    post:
+      operationId: A15
+      summary: Lấy số tài khoản theo quyền
+      x-provider: Kho bảo vệ
+      x-caller: ACC
+      description: Chỉ phục vụ A02 sau kiểm tra chủ thể. Kiểm tra phạm vi ủy quyền của dịch vụ theo tài khoản. Không
+        lưu bản rõ vào nhật ký.
+      parameters:
+      - name: X-Trace-Id
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 48
+        example: TRACE-A15
+      responses:
+        '200':
+          description: Đã xử lý lời gọi
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Number'
+              example:
+                accountId: AC-007
+                number: '000000000007'
+        '400':
+          description: Đầu vào không hợp lệ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Chưa xác thực
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Không có quyền
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: DENIED
+                messageCode: ACC-M09
+                retryable: false
+                traceId: TRACE-A15
+        '404':
+          description: Không thấy tài nguyên trong phạm vi
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Xung đột
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Không đạt điều kiện nghiệp vụ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Quá giới hạn
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Dịch vụ gián đoạn
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: Lỗi chưa phân loại
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Reveal'
+            example:
+              numberRef: VA-007
+              appId: HS-0007
+              subjectId: SUB-007
+              accountId: AC-007
+components:
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+  schemas:
+    Error:
+      type: object
+      additionalProperties: false
+      properties:
+        code:
+          type: string
+          minLength: 1
+          maxLength: 32
+        messageCode:
+          type: string
+          minLength: 1
+          maxLength: 32
+        traceId:
+          type: string
+          minLength: 1
+          maxLength: 48
+        retryable:
+          type: boolean
+      required:
+      - code
+      - messageCode
+      - traceId
+      - retryable
+    Open:
+      type: object
+      additionalProperties: false
+      properties:
+        version:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+        submissionRef:
+          type: string
+          minLength: 1
+          maxLength: 64
+      required:
+      - version
+      - submissionRef
+    PublicAccount:
+      type: object
+      additionalProperties: false
+      properties:
+        number:
+          type: string
+          minLength: 1
+          maxLength: 34
+        accountName:
+          type: string
+          minLength: 1
+          maxLength: 120
+        currency:
+          type: string
+          enum:
+          - VND
+        dailyLimit:
+          type: integer
+          minimum: 0
+          maximum: 999999999999999999
+        effectiveOn:
+          type: string
+          format: date
+        openedAt:
+          type: string
+          format: date-time
+      required:
+      - number
+      - accountName
+      - currency
+      - dailyLimit
+      - effectiveOn
+      - openedAt
+    Snapshot:
+      type: object
+      additionalProperties: false
+      properties:
+        appId:
+          type: string
+          minLength: 1
+          maxLength: 36
+        version:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+        product:
+          type: string
+          enum:
+          - CASA-VND
+        status:
+          type: string
+          enum:
+          - PROCESSING
+          - CHECKING
+          - REVIEW
+          - OPENED
+          - STOPPED
+        updatedAt:
+          type: string
+          format: date-time
+        messageCode:
+          type: string
+          minLength: 1
+          maxLength: 32
+        nextAction:
+          type: string
+          enum:
+          - WAIT
+          - REVIEW_DETAILS
+          - VIEW_ACCOUNT
+          - VIEW_GUIDE
+        account:
+          $ref: '#/components/schemas/PublicAccount'
+        detailStatus:
+          type: string
+          enum:
+          - READY
+          - PENDING
+      required:
+      - appId
+      - version
+      - product
+      - status
+      - updatedAt
+      - messageCode
+      - nextAction
+      allOf:
+      - if:
+          required:
+          - status
+          properties:
+            status:
+              const: OPENED
+        then:
+          required:
+          - detailStatus
+        else:
+          not:
+            anyOf:
+            - required:
+              - account
+            - required:
+              - detailStatus
+      - if:
+          required:
+          - detailStatus
+          properties:
+            detailStatus:
+              const: READY
+        then:
+          required:
+          - account
+        else:
+          not:
+            anyOf:
+            - required:
+              - account
+      - if:
+          required:
+          - status
+          properties:
+            status:
+              const: PROCESSING
+        then:
+          properties:
+            nextAction:
+              const: WAIT
+      - if:
+          required:
+          - status
+          properties:
+            status:
+              const: CHECKING
+        then:
+          properties:
+            nextAction:
+              const: WAIT
+      - if:
+          required:
+          - status
+          properties:
+            status:
+              const: REVIEW
+        then:
+          properties:
+            nextAction:
+              const: REVIEW_DETAILS
+      - if:
+          required:
+          - status
+          properties:
+            status:
+              const: STOPPED
+        then:
+          properties:
+            nextAction:
+              const: VIEW_GUIDE
+      - if:
+          required:
+          - detailStatus
+          properties:
+            detailStatus:
+              const: READY
+        then:
+          properties:
+            nextAction:
+              const: VIEW_ACCOUNT
+      - if:
+          required:
+          - detailStatus
+          properties:
+            detailStatus:
+              const: PENDING
+        then:
+          properties:
+            nextAction:
+              const: WAIT
+    Ack:
+      type: object
+      additionalProperties: false
+      properties:
+        appId:
+          type: string
+          minLength: 1
+          maxLength: 36
+        version:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+        product:
+          type: string
+          enum:
+          - CASA-VND
+        status:
+          type: string
+          enum:
+          - PROCESSING
+          - CHECKING
+          - REVIEW
+          - OPENED
+          - STOPPED
+        updatedAt:
+          type: string
+          format: date-time
+        messageCode:
+          type: string
+          minLength: 1
+          maxLength: 32
+        nextAction:
+          type: string
+          enum:
+          - WAIT
+          - REVIEW_DETAILS
+          - VIEW_ACCOUNT
+          - VIEW_GUIDE
+      required:
+      - appId
+      - version
+      - product
+      - status
+      - updatedAt
+      - messageCode
+      - nextAction
+      allOf:
+      - if:
+          required:
+          - status
+          properties:
+            status:
+              const: PROCESSING
+        then:
+          properties:
+            nextAction:
+              const: WAIT
+      - if:
+          required:
+          - status
+          properties:
+            status:
+              const: CHECKING
+        then:
+          properties:
+            nextAction:
+              const: WAIT
+      - if:
+          required:
+          - status
+          properties:
+            status:
+              const: REVIEW
+        then:
+          properties:
+            nextAction:
+              const: REVIEW_DETAILS
+      - if:
+          required:
+          - status
+          properties:
+            status:
+              const: STOPPED
+        then:
+          properties:
+            nextAction:
+              const: VIEW_GUIDE
+      - if:
+          required:
+          - status
+          properties:
+            status:
+              const: OPENED
+        then:
+          properties:
+            nextAction:
+              const: VIEW_ACCOUNT
+    Evaluate:
+      type: object
+      additionalProperties: false
+      properties:
+        appId:
+          type: string
+          minLength: 1
+          maxLength: 36
+        version:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+        submissionRef:
+          type: string
+          minLength: 1
+          maxLength: 64
+      required:
+      - appId
+      - version
+      - submissionRef
+    GateResult:
+      type: object
+      additionalProperties: false
+      properties:
+        appId:
+          type: string
+          minLength: 1
+          maxLength: 36
+        version:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+        subjectId:
+          type: string
+          minLength: 1
+          maxLength: 64
+        product:
+          type: string
+          enum:
+          - CASA-VND
+        proofRef:
+          type: string
+          minLength: 1
+          maxLength: 64
+        decision:
+          type: string
+          enum:
+          - PASS
+          - REVIEW
+          - DENY
+          - UNKNOWN
+        validTo:
+          type: string
+          format: date-time
+        reviewRef:
+          type: string
+          minLength: 1
+          maxLength: 64
+        reviewRequired:
+          type: boolean
+        recipientRef:
+          type: string
+          minLength: 1
+          maxLength: 64
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 32
+      required:
+      - appId
+      - version
+      - subjectId
+      - product
+      - proofRef
+      - decision
+      - reviewRequired
+      - recipientRef
+      - reason
+      allOf:
+      - if:
+          required:
+          - decision
+          properties:
+            decision:
+              const: PASS
+        then:
+          allOf:
+          - required:
+            - validTo
+          - if:
+              properties:
+                reviewRequired:
+                  const: true
+            then:
+              required:
+              - reviewRef
+    Lookup:
+      type: object
+      additionalProperties: false
+      properties:
+        appId:
+          type: string
+          minLength: 1
+          maxLength: 36
+        version:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+        subjectId:
+          type: string
+          minLength: 1
+          maxLength: 64
+        product:
+          type: string
+          enum:
+          - CASA-VND
+        proofRef:
+          type: string
+          minLength: 1
+          maxLength: 64
+      required:
+      - appId
+      - version
+      - subjectId
+      - product
+      - proofRef
+    Match:
+      type: object
+      additionalProperties: false
+      properties:
+        appId:
+          type: string
+          minLength: 1
+          maxLength: 36
+        version:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+        subjectId:
+          type: string
+          minLength: 1
+          maxLength: 64
+        product:
+          type: string
+          enum:
+          - CASA-VND
+        checkRef:
+          type: string
+          minLength: 1
+          maxLength: 64
+        validTo:
+          type: string
+          format: date-time
+        matchCode:
+          type: string
+          enum:
+          - ONE
+          - NONE
+          - MULTIPLE
+          - MISMATCH
+        cifId:
+          type: string
+          minLength: 1
+          maxLength: 32
+        productState:
+          type: string
+          enum:
+          - ABSENT
+          - CLOSED
+          - ACTIVE
+          - BLOCKED
+          - RESTRICTED
+          - UNKNOWN
+      required:
+      - appId
+      - version
+      - subjectId
+      - product
+      - checkRef
+      - validTo
+      - matchCode
+      - productState
+      allOf:
+      - if:
+          required:
+          - matchCode
+          properties:
+            matchCode:
+              const: ONE
+        then:
+          required:
+          - cifId
+        else:
+          not:
+            anyOf:
+            - required:
+              - cifId
+    CreateCif:
+      type: object
+      additionalProperties: false
+      properties:
+        cmdId:
+          type: string
+          minLength: 1
+          maxLength: 36
+        appId:
+          type: string
+          minLength: 1
+          maxLength: 36
+        version:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+        subjectId:
+          type: string
+          minLength: 1
+          maxLength: 64
+        product:
+          type: string
+          enum:
+          - CASA-VND
+        checkRef:
+          type: string
+          minLength: 1
+          maxLength: 64
+        proofRef:
+          type: string
+          minLength: 1
+          maxLength: 64
+        prevId:
+          type: string
+          minLength: 1
+          maxLength: 36
+      required:
+      - cmdId
+      - appId
+      - version
+      - subjectId
+      - product
+      - checkRef
+      - proofRef
+    CreateAccount:
+      type: object
+      additionalProperties: false
+      properties:
+        cmdId:
+          type: string
+          minLength: 1
+          maxLength: 36
+        appId:
+          type: string
+          minLength: 1
+          maxLength: 36
+        version:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+        subjectId:
+          type: string
+          minLength: 1
+          maxLength: 64
+        product:
+          type: string
+          enum:
+          - CASA-VND
+        checkRef:
+          type: string
+          minLength: 1
+          maxLength: 64
+        proofRef:
+          type: string
+          minLength: 1
+          maxLength: 64
+        prevId:
+          type: string
+          minLength: 1
+          maxLength: 36
+        cifId:
+          type: string
+          minLength: 1
+          maxLength: 32
+      required:
+      - cmdId
+      - appId
+      - version
+      - subjectId
+      - product
+      - checkRef
+      - proofRef
+      - cifId
+    CoreAccount:
+      type: object
+      additionalProperties: false
+      properties:
+        accountId:
+          type: string
+          minLength: 1
+          maxLength: 36
+        numberRef:
+          type: string
+          minLength: 1
+          maxLength: 64
+        accountName:
+          type: string
+          minLength: 1
+          maxLength: 120
+        currency:
+          type: string
+          enum:
+          - VND
+        dailyLimit:
+          type: integer
+          minimum: 0
+          maximum: 999999999999999999
+        effectiveOn:
+          type: string
+          format: date
+        openedAt:
+          type: string
+          format: date-time
+      required:
+      - accountId
+      - numberRef
+      - accountName
+      - currency
+      - dailyLimit
+      - effectiveOn
+      - openedAt
+    Event:
+      type: object
+      additionalProperties: false
+      properties:
+        eventId:
+          type: string
+          minLength: 1
+          maxLength: 48
+        cmdId:
+          type: string
+          minLength: 1
+          maxLength: 36
+        kind:
+          type: string
+          enum:
+          - CIF
+          - OPEN
+        appId:
+          type: string
+          minLength: 1
+          maxLength: 36
+        version:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+        subjectId:
+          type: string
+          minLength: 1
+          maxLength: 64
+        product:
+          type: string
+          enum:
+          - CASA-VND
+        outcome:
+          type: string
+          enum:
+          - POSTED
+          - NO_WRITE
+          - PENDING
+          - NOT_FOUND
+        observedAt:
+          type: string
+          format: date-time
+        cifId:
+          type: string
+          minLength: 1
+          maxLength: 32
+        account:
+          $ref: '#/components/schemas/CoreAccount'
+        proofRef:
+          type: string
+          minLength: 1
+          maxLength: 64
+        noLate:
+          type: boolean
+        reason:
+          type: string
+          enum:
+          - TEMPORARY
+          - DUPLICATE
+          - POLICY
+          - INVALID
+      required:
+      - eventId
+      - cmdId
+      - kind
+      - appId
+      - version
+      - subjectId
+      - product
+      - outcome
+      - observedAt
+      allOf:
+      - if:
+          required:
+          - outcome
+          properties:
+            outcome:
+              const: POSTED
+        then:
+          allOf:
+          - required:
+            - proofRef
+            - cifId
+          - if:
+              properties:
+                kind:
+                  const: OPEN
+            then:
+              required:
+              - account
+            else:
+              not:
+                anyOf:
+                - required:
+                  - account
+        else:
+          not:
+            anyOf:
+            - required:
+              - account
+      - if:
+          required:
+          - outcome
+          properties:
+            outcome:
+              const: NO_WRITE
+        then:
+          allOf:
+          - required:
+            - proofRef
+            - reason
+            - noLate
+          - properties:
+              noLate:
+                const: true
+        else:
+          not:
+            anyOf:
+            - required:
+              - noLate
+            - required:
+              - reason
+      - if:
+          required:
+          - kind
+          properties:
+            kind:
+              const: OPEN
+        then:
+          required:
+          - cifId
+      - if:
+          required:
+          - kind
+          properties:
+            kind:
+              const: CIF
+        then:
+          if:
+            properties:
+              outcome:
+                enum:
+                - PENDING
+                - NOT_FOUND
+                - NO_WRITE
+          then:
+            not:
+              anyOf:
+              - required:
+                - cifId
+    Work:
+      type: object
+      additionalProperties: false
+      properties:
+        appId:
+          type: string
+          minLength: 1
+          maxLength: 36
+        cmdId:
+          type: string
+          minLength: 1
+          maxLength: 36
+        kind:
+          type: string
+          enum:
+          - CIF
+          - OPEN
+        stage:
+          type: string
+          enum:
+          - WAIT
+          - ESCALATED
+          - CLOSED
+        ownerId:
+          type: string
+          minLength: 1
+          maxLength: 64
+        team:
+          type: string
+          enum:
+          - KYC
+          - CORE
+        unknownAt:
+          type: string
+          format: date-time
+        dueAt:
+          type: string
+          format: date-time
+        rev:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+        hold:
+          type: boolean
+        nextAt:
+          type: string
+          format: date-time
+        escalatedAt:
+          type: string
+          format: date-time
+        ticket:
+          type: string
+          minLength: 1
+          maxLength: 48
+        closedAt:
+          type: string
+          format: date-time
+      required:
+      - appId
+      - cmdId
+      - kind
+      - stage
+      - ownerId
+      - team
+      - unknownAt
+      - dueAt
+      - rev
+      - hold
+      allOf:
+      - if:
+          required:
+          - stage
+          properties:
+            stage:
+              const: ESCALATED
+        then:
+          required:
+          - ticket
+          - escalatedAt
+      - if:
+          required:
+          - stage
+          properties:
+            stage:
+              const: CLOSED
+        then:
+          required:
+          - closedAt
+        else:
+          not:
+            anyOf:
+            - required:
+              - closedAt
+      - if:
+          required:
+          - stage
+          properties:
+            stage:
+              const: CLOSED
+        then:
+          not:
+            anyOf:
+            - required:
+              - nextAt
+    Queue:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Work'
+          maxItems: 100
+        nextCursor:
+          type: string
+          minLength: 1
+          maxLength: 128
+      required:
+      - items
+    Probe:
+      type: object
+      additionalProperties: false
+      properties:
+        probeId:
+          type: string
+          minLength: 1
+          maxLength: 36
+        triggerBy:
+          type: string
+          enum:
+          - MANUAL
+          - TIMER
+          - RECOVERY
+        actorId:
+          type: string
+          minLength: 1
+          maxLength: 64
+        reason:
+          type: string
+          enum:
+          - FOLLOW_UP
+          - RECOVERY
+          - SLA
+          - CONFLICT
+          - CUSTOMER_QUERY
+        startedAt:
+          type: string
+          format: date-time
+        endedAt:
+          type: string
+          format: date-time
+        result:
+          type: string
+          enum:
+          - RUNNING
+          - POSTED
+          - NO_WRITE
+          - PENDING
+          - NOT_FOUND
+          - TIMEOUT
+          - CONFLICT
+          - ERROR
+          - EXPIRED
+      required:
+      - probeId
+      - triggerBy
+      - actorId
+      - reason
+      - startedAt
+      - result
+      allOf:
+      - if:
+          required:
+          - result
+          properties:
+            result:
+              const: RUNNING
+        then:
+          not:
+            anyOf:
+            - required:
+              - endedAt
+        else:
+          required:
+          - endedAt
+    Observation:
+      type: object
+      additionalProperties: false
+      properties:
+        eventId:
+          type: string
+          minLength: 1
+          maxLength: 48
+        source:
+          type: string
+          enum:
+          - DIRECT
+          - QUERY
+          - CALLBACK
+        outcome:
+          type: string
+          enum:
+          - POSTED
+          - NO_WRITE
+          - PENDING
+          - NOT_FOUND
+        proofRef:
+          type: string
+          minLength: 1
+          maxLength: 64
+        noLate:
+          type: boolean
+        reason:
+          type: string
+          enum:
+          - TEMPORARY
+          - DUPLICATE
+          - POLICY
+          - INVALID
+        observedAt:
+          type: string
+          format: date-time
+        receivedAt:
+          type: string
+          format: date-time
+        verdict:
+          type: string
+          enum:
+          - WAIT
+          - APPLIED
+          - IGNORED
+          - ISOLATED
+      required:
+      - eventId
+      - source
+      - outcome
+      - observedAt
+      - receivedAt
+      - verdict
+    Detail:
+      type: object
+      additionalProperties: false
+      properties:
+        task:
+          $ref: '#/components/schemas/Work'
+        version:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+        state:
+          type: string
+          enum:
+          - S0
+          - S1
+          - S2
+          - S3
+          - S4
+          - S5
+          - S6
+          - S7
+        product:
+          type: string
+          enum:
+          - CASA-VND
+        seq:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+        status:
+          type: string
+          enum:
+          - READY
+          - SENT
+          - UNKNOWN
+          - POSTED
+          - NO_WRITE
+        sentAt:
+          type: string
+          format: date-time
+        prevId:
+          type: string
+          minLength: 1
+          maxLength: 36
+        closedAt:
+          type: string
+          format: date-time
+        maskedCif:
+          type: string
+          minLength: 1
+          maxLength: 32
+        probes:
+          type: array
+          items:
+            $ref: '#/components/schemas/Probe'
+          maxItems: 100
+        events:
+          type: array
+          items:
+            $ref: '#/components/schemas/Observation'
+          maxItems: 100
+        nextCursor:
+          type: string
+          minLength: 1
+          maxLength: 128
+      required:
+      - task
+      - version
+      - state
+      - product
+      - seq
+      - status
+      - sentAt
+      - probes
+      - events
+    Check:
+      type: object
+      additionalProperties: false
+      properties:
+        expectedRev:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+        reason:
+          type: string
+          enum:
+          - FOLLOW_UP
+          - RECOVERY
+          - SLA
+          - CONFLICT
+          - CUSTOMER_QUERY
+      required:
+      - expectedRev
+      - reason
+    CheckResult:
+      type: object
+      additionalProperties: false
+      properties:
+        probeId:
+          type: string
+          minLength: 1
+          maxLength: 36
+        cmdId:
+          type: string
+          minLength: 1
+          maxLength: 36
+        rev:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+        joined:
+          type: boolean
+      required:
+      - probeId
+      - cmdId
+      - rev
+      - joined
+    Escalate:
+      type: object
+      additionalProperties: false
+      properties:
+        expectedRev:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+        reason:
+          type: string
+          enum:
+          - SLA
+          - CONFLICT
+      required:
+      - expectedRev
+      - reason
+    Accepted:
+      type: object
+      additionalProperties: false
+      properties:
+        eventId:
+          type: string
+          minLength: 1
+          maxLength: 48
+        result:
+          type: string
+          enum:
+          - APPLIED
+          - IGNORED
+          - WAIT
+          - ISOLATED
+      required:
+      - eventId
+      - result
+    SendNotice:
+      type: object
+      additionalProperties: false
+      properties:
+        noticeId:
+          type: string
+          minLength: 1
+          maxLength: 36
+        appId:
+          type: string
+          minLength: 1
+          maxLength: 36
+        rev:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+        template:
+          type: string
+          enum:
+          - OPENED
+          - STOPPED
+          - REVIEW
+        recipientRef:
+          type: string
+          minLength: 1
+          maxLength: 64
+      required:
+      - noticeId
+      - appId
+      - rev
+      - template
+      - recipientRef
+    Handoff:
+      type: object
+      additionalProperties: false
+      properties:
+        noticeId:
+          type: string
+          minLength: 1
+          maxLength: 36
+        status:
+          type: string
+          enum:
+          - ACCEPTED
+      required:
+      - noticeId
+      - status
+    Review:
+      type: object
+      additionalProperties: false
+      properties:
+        expectedRev:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+        version:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+        submissionRef:
+          type: string
+          minLength: 1
+          maxLength: 64
+        reviewRef:
+          type: string
+          minLength: 1
+          maxLength: 64
+        decision:
+          type: string
+          enum:
+          - RESUME
+          - REJECT
+          - EXPIRE
+          - CANCEL
+      required:
+      - expectedRev
+      - version
+      - submissionRef
+      - reviewRef
+      - decision
+    ReviewResult:
+      type: object
+      additionalProperties: false
+      properties:
+        appId:
+          type: string
+          minLength: 1
+          maxLength: 36
+        rev:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+        state:
+          type: string
+          enum:
+          - S0
+          - S1
+          - S2
+          - S3
+          - S4
+          - S5
+          - S6
+          - S7
+      required:
+      - appId
+      - rev
+      - state
+    Reveal:
+      type: object
+      additionalProperties: false
+      properties:
+        numberRef:
+          type: string
+          minLength: 1
+          maxLength: 64
+        appId:
+          type: string
+          minLength: 1
+          maxLength: 36
+        subjectId:
+          type: string
+          minLength: 1
+          maxLength: 64
+        accountId:
+          type: string
+          minLength: 1
+          maxLength: 36
+      required:
+      - numberRef
+      - appId
+      - subjectId
+      - accountId
+    Number:
+      type: object
+      additionalProperties: false
+      properties:
+        accountId:
+          type: string
+          minLength: 1
+          maxLength: 36
+        number:
+          type: string
+          minLength: 1
+          maxLength: 34
+      required:
+      - accountId
+      - number
+security:
+- bearer: []

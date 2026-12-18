@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 728" width="1280" height="728"><title>Chỉ xét lệnh thay thế khi có bằng chứng cuối</title>
+<rect x="0" y="0" width="1280" height="728" rx="0" fill="#ffffff" stroke="none" stroke-width="1.8"/>
+<text x="16" y="31.82" font-size="23" font-family="Liberation Sans, Arial, sans-serif" text-anchor="start" fill="#142c40" font-weight="700">SEQ-04    Chỉ xét lệnh thay thế khi có bằng chứng cuối</text>
+<text x="1262" y="30.1" font-size="15" font-family="Liberation Sans, Arial, sans-serif" text-anchor="end" fill="#214d7c" font-weight="700">BANK-01-DOB   /   R1</text>
+<rect x="14" y="47" width="1252" height="1.7" rx="0" fill="#8fa2b3" stroke="none" stroke-width="1.8"/>
+<rect x="13.5" y="62.5" width="225" height="51" rx="10" fill="#edf4fe" stroke="#214d7c" stroke-width="2"/>
+<text x="126" y="94.12" font-size="18" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">KYC / Lịch</text>
+<polyline points="126,114 126,676" fill="none" stroke="#94a5b4" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<rect x="270.5" y="62.5" width="225" height="51" rx="10" fill="#e5f6ef" stroke="#006453" stroke-width="2"/>
+<text x="383" y="94.12" font-size="18" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#006453" font-weight="700">ACC</text>
+<polyline points="383,114 383,676" fill="none" stroke="#94a5b4" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<rect x="527.5" y="62.5" width="225" height="51" rx="10" fill="#edf4fe" stroke="#214d7c" stroke-width="2"/>
+<text x="640" y="94.12" font-size="18" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">HSO / REV</text>
+<polyline points="640,114 640,676" fill="none" stroke="#94a5b4" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<rect x="784.5" y="62.5" width="225" height="51" rx="10" fill="#edf4fe" stroke="#214d7c" stroke-width="2"/>
+<text x="897" y="94.12" font-size="18" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">Core Banking</text>
+<polyline points="897,114 897,676" fill="none" stroke="#94a5b4" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<rect x="1041.5" y="62.5" width="225" height="51" rx="10" fill="#edf4fe" stroke="#214d7c" stroke-width="2"/>
+<text x="1154" y="94.12" font-size="18" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">OPS</text>
+<polyline points="1154,114 1154,676" fill="none" stroke="#94a5b4" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<polyline points="126,158.0 383,158.0" fill="none" stroke="#214d7c" stroke-width="2.2" stroke-linejoin="round" />
+<polygon points="372.0186041540644,162.83827916462752 372.0186041540644,153.16172083537248 383,158.0" fill="#214d7c"/>
+<rect x="169.984375" y="132.28" width="169.03125" height="21.44" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="254.5" y="148.44" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">01   A09 • Tra lệnh cũ</text>
+<polyline points="383,200.41666666666666 897,200.41666666666666" fill="none" stroke="#214d7c" stroke-width="2.2" stroke-linejoin="round" />
+<polygon points="886.0186041540644,205.25494583129418 886.0186041540644,195.57838750203913 897,200.41666666666666" fill="#214d7c"/>
+<rect x="486.3984375" y="174.69666666666666" width="307.203125" height="21.44" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="640.0" y="190.85666666666665" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">02   A06 • Tra MO-009-A theo loại OPEN</text>
+<polyline points="897,242.83333333333331 383,242.83333333333331" fill="none" stroke="#006453" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<polygon points="393.9813958459356,237.9950541687058 393.9813958459356,247.67161249796084 383,242.83333333333331" fill="#006453"/>
+<rect x="401.59375" y="217.11333333333332" width="476.8125" height="21.44" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="640.0" y="233.2733333333333" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#006453" font-weight="700">03   NO_WRITE • TEMPORARY • noLate đúng và có chứng cứ</text>
+<rect x="221.25" y="262.25" width="323.5" height="33" rx="5" fill="#e7f3f0" stroke="#214d7c" stroke-width="1.4"/>
+<text x="383" y="283.69" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">04   Đóng MO-009-A, giữ CIF và lịch sử</text>
+<polyline points="383,327.66666666666663 640,327.66666666666663" fill="none" stroke="#214d7c" stroke-width="2.2" stroke-linejoin="round" />
+<polygon points="629.0186041540644,332.50494583129415 629.0186041540644,322.8283875020391 640,327.66666666666663" fill="#214d7c"/>
+<rect x="436.328125" y="301.9466666666666" width="150.34375" height="21.44" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="511.5" y="318.1066666666666" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">05   A14 • Rà lại T5</text>
+<polyline points="640,370.0833333333333 383,370.0833333333333" fill="none" stroke="#006453" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<polygon points="393.9813958459356,365.2450541687058 393.9813958459356,374.92161249796084 383,370.0833333333333" fill="#006453"/>
+<rect x="401.96875" y="344.3633333333333" width="219.0625" height="21.44" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="511.5" y="360.5233333333333" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#006453" font-weight="700">06   PASS • Cùng phiên bản</text>
+<polyline points="383,412.5 897,412.5" fill="none" stroke="#214d7c" stroke-width="2.2" stroke-linejoin="round" />
+<polygon points="886.0186041540644,417.3382791646275 886.0186041540644,407.6617208353725 897,412.5" fill="#214d7c"/>
+<rect x="547.9375" y="386.78" width="184.125" height="21.44" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="640.0" y="402.94" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">07   A03 • Soát lần cuối</text>
+<polyline points="897,454.91666666666663 383,454.91666666666663" fill="none" stroke="#006453" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<polygon points="393.9813958459356,450.0783875020391 393.9813958459356,459.75494583129415 383,454.91666666666663" fill="#006453"/>
+<rect x="475.109375" y="429.1966666666666" width="329.78125" height="21.44" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="640.0" y="445.3566666666666" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#006453" font-weight="700">08   ONE • Cùng CIF và chưa có sản phẩm</text>
+<rect x="223.0" y="474.3333333333333" width="320.0" height="33" rx="5" fill="#e7f3f0" stroke="#214d7c" stroke-width="1.4"/>
+<text x="383" y="495.7733333333333" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">09   Kiểm tra D4, quyền xử lý và số lần</text>
+<rect x="223.28125" y="516.75" width="319.4375" height="33" rx="5" fill="#e7f3f0" stroke="#214d7c" stroke-width="1.4"/>
+<text x="383" y="538.19" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">10   Lưu MO-009-B, prevId = MO-009-A</text>
+<polyline points="383,582.1666666666666 897,582.1666666666666" fill="none" stroke="#214d7c" stroke-width="2.2" stroke-linejoin="round" />
+<polygon points="886.0186041540644,587.0049458312941 886.0186041540644,577.3283875020392 897,582.1666666666666" fill="#214d7c"/>
+<rect x="508.78125" y="556.4466666666666" width="262.4375" height="21.44" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="640.0" y="572.6066666666667" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">11   A05 • Gửi duy nhất MO-009-B</text>
+<polyline points="897,624.5833333333333 383,624.5833333333333" fill="none" stroke="#006453" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<polygon points="393.9813958459356,619.7450541687058 393.9813958459356,629.4216124979607 383,624.5833333333333" fill="#006453"/>
+<rect x="553.984375" y="598.8633333333332" width="172.03125" height="21.44" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="640.0" y="615.0233333333333" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#006453" font-weight="700">12   POSTED • Đã mở</text>
+<polyline points="383,667.0 1154,667.0" fill="none" stroke="#214d7c" stroke-width="2.2" stroke-linejoin="round" />
+<polygon points="1143.0186041540644,671.8382791646275 1143.0186041540644,662.1617208353725 1154,667.0" fill="#214d7c"/>
+<rect x="606.390625" y="641.28" width="324.21875" height="21.44" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="768.5" y="657.44" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">13   Ghi lịch sử liên kết hai lệnh cùng loại</text>
+<text x="16" y="714.44" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="start" fill="#142c40" font-weight="400">Kịch bản có điều kiện khi D4 được chấp thuận. Nếu D4 chưa xác nhận, không tự phát lệnh thay thế. Kết quả còn mơ hồ luôn ở S4.</text>
+</svg>

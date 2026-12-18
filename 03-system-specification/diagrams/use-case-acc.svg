@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 634" width="1280" height="634"><title>Ranh giới phân hệ ACC và các tác nhân liên quan</title>
+<rect x="0" y="0" width="1280" height="634" rx="0" fill="#ffffff" stroke="none" stroke-width="1.8"/>
+<text x="16" y="31.82" font-size="23" font-family="Liberation Sans, Arial, sans-serif" text-anchor="start" fill="#142c40" font-weight="700">UC-ACC    Ranh giới phân hệ ACC và các tác nhân liên quan</text>
+<text x="1262" y="30.1" font-size="15" font-family="Liberation Sans, Arial, sans-serif" text-anchor="end" fill="#214d7c" font-weight="700">BANK-01-DOB   /   R1</text>
+<rect x="14" y="47" width="1252" height="1.7" rx="0" fill="#8fa2b3" stroke="none" stroke-width="1.8"/>
+<rect x="312" y="75" width="656" height="471" rx="2" fill="#fbfdff" stroke="#142c40" stroke-width="1.8"/>
+<text x="640" y="110.46000000000001" font-size="19" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#142c40" font-weight="700">ACC    Mở tài khoản và đối chiếu kết quả Core</text>
+<ellipse cx="640" cy="222" rx="210" ry="68" fill="#edf4fe" stroke="#214d7c" stroke-width="2"/>
+<text x="640" y="216.8" font-size="20" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">UC-ACC-01</text>
+<text x="640" y="240.8" font-size="20" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">Mở tài khoản thanh toán</text>
+<ellipse cx="640" cy="412" rx="210" ry="68" fill="#e5f6ef" stroke="#006453" stroke-width="2"/>
+<text x="640" y="406.8" font-size="20" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#006453" font-weight="700">UC-ACC-02</text>
+<text x="640" y="430.8" font-size="20" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#006453" font-weight="700">Đối chiếu lệnh chưa rõ kết quả</text>
+<circle cx="141" cy="176" r="15" stroke="#142c40" stroke-width="2" fill="#ffffff"/>
+<polyline points="141,191 141,231" fill="none" stroke="#142c40" stroke-width="2.2" stroke-linejoin="round" />
+<polyline points="116,204 166,204" fill="none" stroke="#142c40" stroke-width="2.2" stroke-linejoin="round" />
+<polyline points="120,259 141,231 162,259" fill="none" stroke="#142c40" stroke-width="2.2" stroke-linejoin="round" />
+<text x="141" y="288.12" font-size="18" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#142c40" font-weight="700">Khách hàng</text>
+<circle cx="141" cy="371" r="15" stroke="#142c40" stroke-width="2" fill="#ffffff"/>
+<polyline points="141,386 141,426" fill="none" stroke="#142c40" stroke-width="2.2" stroke-linejoin="round" />
+<polyline points="116,399 166,399" fill="none" stroke="#142c40" stroke-width="2.2" stroke-linejoin="round" />
+<polyline points="120,454 141,426 162,454" fill="none" stroke="#142c40" stroke-width="2.2" stroke-linejoin="round" />
+<text x="141" y="483.12" font-size="18" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#142c40" font-weight="700">Nhân viên vận hành</text>
+<rect x="1008.0" y="182.5" width="228" height="75" rx="10" fill="#ffffff" stroke="#142c40" stroke-width="2"/>
+<text x="1122" y="215.12" font-size="18" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#142c40" font-weight="700">«Hệ thống»</text>
+<text x="1122" y="237.12" font-size="18" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#142c40" font-weight="700">Core Banking</text>
+<rect x="1008.0" y="375.5" width="228" height="75" rx="10" fill="#ffffff" stroke="#142c40" stroke-width="2"/>
+<text x="1122" y="408.12" font-size="18" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#142c40" font-weight="700">«Hệ thống»</text>
+<text x="1122" y="430.12" font-size="18" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#142c40" font-weight="700">Bộ lập lịch bên ngoài</text>
+<polyline points="166,204 430,222" fill="none" stroke="#142c40" stroke-width="2.2" stroke-linejoin="round" />
+<polyline points="166,399 430,412" fill="none" stroke="#142c40" stroke-width="2.2" stroke-linejoin="round" />
+<polyline points="850,222 1008,219" fill="none" stroke="#142c40" stroke-width="2.2" stroke-linejoin="round" />
+<polyline points="850,412 1008,412" fill="none" stroke="#142c40" stroke-width="2.2" stroke-linejoin="round" />
+<polyline points="837,389 985,289 1030,257" fill="none" stroke="#142c40" stroke-width="2.2" stroke-linejoin="round" />
+<text x="640" y="524.44" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#142c40" font-weight="400">Kết quả đã xác nhận được chuyển cho phân hệ tra cứu và thông báo.</text>
+<text x="640" y="575.78" font-size="17" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">Khách hàng khởi phát qua hồ sơ đã nộp. Lịch tra cứu và nhân viên có thể khởi phát đối chiếu độc lập.</text>
+<text x="16" y="620.44" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="start" fill="#142c40" font-weight="400">Đường nối thể hiện sự tham gia của tác nhân. Quan hệ trước, sau và điều kiện chuyển luồng được mô tả tại BP-01 và BP-02.</text>
+</svg>

@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 765" width="1280" height="765"><title>Dữ liệu nghiệp vụ và liên kết các bảng ACC</title>
+<rect x="0" y="0" width="1280" height="765" rx="0" fill="#ffffff" stroke="none" stroke-width="1.8"/>
+<text x="16" y="31.82" font-size="23" font-family="Liberation Sans, Arial, sans-serif" text-anchor="start" fill="#142c40" font-weight="700">ERD-01    Dữ liệu nghiệp vụ và liên kết các bảng ACC</text>
+<text x="1262" y="30.1" font-size="15" font-family="Liberation Sans, Arial, sans-serif" text-anchor="end" fill="#214d7c" font-weight="700">BANK-01-DOB   /   R1</text>
+<rect x="14" y="47" width="1252" height="1.7" rx="0" fill="#8fa2b3" stroke="none" stroke-width="1.8"/>
+<polyline points="160,306 160,220" fill="none" stroke="#214d7c" stroke-width="2.2" stroke-linejoin="round" />
+<polygon points="164.83827916462752,230.9813958459356 155.16172083537248,230.9813958459356 160,220" fill="#214d7c"/>
+<rect x="142.078125" y="252.95" width="35.84375" height="20.1" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="160.0" y="268.1" font-size="15" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">0..n</text>
+<polyline points="160,436 160,527" fill="none" stroke="#214d7c" stroke-width="2.2" stroke-linejoin="round" />
+<polygon points="155.16172083537248,516.0186041540644 164.83827916462752,516.0186041540644 160,527" fill="#214d7c"/>
+<rect x="142.078125" y="471.45" width="35.84375" height="20.1" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="160.0" y="486.6" font-size="15" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">0..n</text>
+<polyline points="269,371 355,155" fill="none" stroke="#214d7c" stroke-width="2.2" stroke-linejoin="round" />
+<polygon points="355.4329987716238,166.9921854581962 346.4428105173379,163.41275865324903 355,155" fill="#214d7c"/>
+<rect x="294.078125" y="252.95" width="35.84375" height="20.1" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="312.0" y="268.1" font-size="15" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">0..n</text>
+<polyline points="269,371 355,371" fill="none" stroke="#214d7c" stroke-width="2.2" stroke-linejoin="round" />
+<polygon points="344.0186041540644,375.8382791646275 344.0186041540644,366.1617208353725 355,371" fill="#214d7c"/>
+<rect x="294.078125" y="360.95" width="35.84375" height="20.1" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="312.0" y="376.1" font-size="15" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">0..n</text>
+<polyline points="269,371 355,592" fill="none" stroke="#214d7c" stroke-width="2.2" stroke-linejoin="round" />
+<polygon points="346.50868378443283,583.5207577622026 355.526515365525,580.0115563324564 355,592" fill="#214d7c"/>
+<rect x="294.078125" y="471.45" width="35.84375" height="20.1" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="312.0" y="486.6" font-size="15" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">0..n</text>
+<polyline points="464,220 464,306" fill="none" stroke="#214d7c" stroke-width="2.2" stroke-linejoin="round" />
+<polygon points="459.1617208353725,295.0186041540644 468.8382791646275,295.0186041540644 464,306" fill="#214d7c"/>
+<rect x="446.078125" y="252.95" width="35.84375" height="20.1" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="464.0" y="268.1" font-size="15" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">0..n</text>
+<polyline points="573,371 675,155" fill="none" stroke="#214d7c" stroke-width="2.2" stroke-linejoin="round" />
+<polygon points="674.6858821187999,166.99588804368858 665.9358673444124,162.86393662245 675,155" fill="#214d7c"/>
+<rect x="606.484375" y="252.95" width="35.03125" height="20.1" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="624.0" y="268.1" font-size="15" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">0..1</text>
+<polyline points="573,371 675,371" fill="none" stroke="#214d7c" stroke-width="2.2" stroke-linejoin="round" />
+<polygon points="664.0186041540644,375.8382791646275 664.0186041540644,366.1617208353725 675,371" fill="#214d7c"/>
+<rect x="606.078125" y="360.95" width="35.84375" height="20.1" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="624.0" y="376.1" font-size="15" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">0..n</text>
+<polyline points="464,436 464,527" fill="none" stroke="#214d7c" stroke-width="2.2" stroke-linejoin="round" />
+<polygon points="459.1617208353725,516.0186041540644 468.8382791646275,516.0186041540644 464,527" fill="#214d7c"/>
+<rect x="446.078125" y="471.45" width="35.84375" height="20.1" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="464.0" y="486.6" font-size="15" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">0..n</text>
+<polyline points="573,371 675,592" fill="none" stroke="#214d7c" stroke-width="2.2" stroke-linejoin="round" />
+<polygon points="666.0051952984596,584.0568590355484 674.7911172431728,580.0018181379886 675,592" fill="#214d7c"/>
+<rect x="606.484375" y="471.45" width="35.03125" height="20.1" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="624.0" y="486.6" font-size="15" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">0..1</text>
+<polyline points="784,436 784,527" fill="none" stroke="#214d7c" stroke-width="2.2" stroke-linejoin="round" />
+<polygon points="779.1617208353725,516.0186041540644 788.8382791646275,516.0186041540644 784,527" fill="#214d7c"/>
+<rect x="766.484375" y="471.45" width="35.03125" height="20.1" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="784.0" y="486.6" font-size="15" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">0..1</text>
+<polyline points="893,155 995,155" fill="none" stroke="#214d7c" stroke-width="2.2" stroke-linejoin="round" />
+<polygon points="984.0186041540644,159.83827916462752 984.0186041540644,150.16172083537248 995,155" fill="#214d7c"/>
+<rect x="926.078125" y="144.95" width="35.84375" height="20.1" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="944.0" y="160.1" font-size="15" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">0..n</text>
+<polyline points="1104,220 1104,371 893,371" fill="none" stroke="#214d7c" stroke-width="2.2" stroke-linejoin="round" />
+<polygon points="903.9813958459356,366.1617208353725 903.9813958459356,375.8382791646275 893,371" fill="#214d7c"/>
+<rect x="984.078125" y="360.95" width="35.84375" height="20.1" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="1002" y="376.1" font-size="15" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">0..n</text>
+<polyline points="51,371 24,371 24,694 784,694 784,657" fill="none" stroke="#214d7c" stroke-width="2.2" stroke-linejoin="round" />
+<polygon points="788.8382791646275,667.9813958459356 779.1617208353725,667.9813958459356 784,657" fill="#214d7c"/>
+<rect x="323.484375" y="683.95" width="35.03125" height="20.1" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="341" y="699.1" font-size="15" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">0..1</text>
+<rect x="51" y="306" width="218" height="130" rx="5" fill="#ffffff" stroke="#006453" stroke-width="2"/>
+<rect x="52" y="307" width="216" height="37" rx="4" fill="#e7f4ee" stroke="none" stroke-width="1.8"/>
+<text x="160" y="332.48" font-size="22" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#006453" font-weight="700">app</text>
+<text x="160" y="373.78" font-size="17" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#142c40" font-weight="400">PK  app_id</text>
+<text x="160" y="394.78" font-size="17" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#142c40" font-weight="400">subject_id, product</text>
+<text x="160" y="415.78" font-size="17" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#142c40" font-weight="400">state, rev, hold</text>
+<rect x="355" y="90" width="218" height="130" rx="5" fill="#ffffff" stroke="#214d7c" stroke-width="2"/>
+<rect x="356" y="91" width="216" height="37" rx="4" fill="#eaf1fc" stroke="none" stroke-width="1.8"/>
+<text x="464" y="116.48" font-size="22" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">gate</text>
+<text x="464" y="157.78" font-size="17" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#142c40" font-weight="400">PK  gate_id</text>
+<text x="464" y="178.78" font-size="17" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#142c40" font-weight="400">FK  app_id</text>
+<text x="464" y="199.78" font-size="17" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#142c40" font-weight="400">decision, check_ref</text>
+<rect x="355" y="306" width="218" height="130" rx="5" fill="#ffffff" stroke="#006453" stroke-width="2"/>
+<rect x="356" y="307" width="216" height="37" rx="4" fill="#e7f4ee" stroke="none" stroke-width="1.8"/>
+<text x="464" y="332.48" font-size="22" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#006453" font-weight="700">cmd</text>
+<text x="464" y="373.78" font-size="17" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#142c40" font-weight="400">PK  cmd_id</text>
+<text x="464" y="394.78" font-size="17" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#142c40" font-weight="400">FK  app_id, gate_id</text>
+<text x="464" y="415.78" font-size="17" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#142c40" font-weight="400">FK  prev_id → cmd</text>
+<rect x="675" y="90" width="218" height="130" rx="5" fill="#ffffff" stroke="#214d7c" stroke-width="2"/>
+<rect x="676" y="91" width="216" height="37" rx="4" fill="#eaf1fc" stroke="none" stroke-width="1.8"/>
+<text x="784" y="116.48" font-size="22" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">task</text>
+<text x="784" y="157.78" font-size="17" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#142c40" font-weight="400">PK, FK  cmd_id</text>
+<text x="784" y="178.78" font-size="17" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#142c40" font-weight="400">stage, rev, due_at</text>
+<text x="784" y="199.78" font-size="17" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#142c40" font-weight="400">owner_id, next_at</text>
+<rect x="995" y="90" width="218" height="130" rx="5" fill="#ffffff" stroke="#214d7c" stroke-width="2"/>
+<rect x="996" y="91" width="216" height="37" rx="4" fill="#eaf1fc" stroke="none" stroke-width="1.8"/>
+<text x="1104" y="116.48" font-size="22" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">probe</text>
+<text x="1104" y="157.78" font-size="17" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#142c40" font-weight="400">PK  probe_id</text>
+<text x="1104" y="178.78" font-size="17" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#142c40" font-weight="400">FK  cmd_id</text>
+<text x="1104" y="199.78" font-size="17" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#142c40" font-weight="400">result, lease_to</text>
+<rect x="675" y="306" width="218" height="130" rx="5" fill="#ffffff" stroke="#214d7c" stroke-width="2"/>
+<rect x="676" y="307" width="216" height="37" rx="4" fill="#eaf1fc" stroke="none" stroke-width="1.8"/>
+<text x="784" y="332.48" font-size="22" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">evidence</text>
+<text x="784" y="373.78" font-size="17" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#142c40" font-weight="400">PK  event_id</text>
+<text x="784" y="394.78" font-size="17" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#142c40" font-weight="400">FK  cmd_id, probe_id</text>
+<text x="784" y="415.78" font-size="17" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#142c40" font-weight="400">outcome, verdict</text>
+<rect x="675" y="527" width="218" height="130" rx="5" fill="#ffffff" stroke="#006453" stroke-width="2"/>
+<rect x="676" y="528" width="216" height="37" rx="4" fill="#e7f4ee" stroke="none" stroke-width="1.8"/>
+<text x="784" y="553.48" font-size="22" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#006453" font-weight="700">acct</text>
+<text x="784" y="594.78" font-size="17" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#142c40" font-weight="400">PK, FK  app_id</text>
+<text x="784" y="615.78" font-size="17" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#142c40" font-weight="400">FK  cmd_id, event_id</text>
+<text x="784" y="636.78" font-size="17" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#142c40" font-weight="400">UQ  account_id</text>
+<rect x="355" y="527" width="218" height="130" rx="5" fill="#ffffff" stroke="#214d7c" stroke-width="2"/>
+<rect x="356" y="528" width="216" height="37" rx="4" fill="#eaf1fc" stroke="none" stroke-width="1.8"/>
+<text x="464" y="553.48" font-size="22" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">audit</text>
+<text x="464" y="594.78" font-size="17" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#142c40" font-weight="400">PK  audit_id</text>
+<text x="464" y="615.78" font-size="17" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#142c40" font-weight="400">FK  app_id, cmd_id</text>
+<text x="464" y="636.78" font-size="17" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#142c40" font-weight="400">action, trace_id</text>
+<rect x="51" y="90" width="218" height="130" rx="5" fill="#ffffff" stroke="#214d7c" stroke-width="2"/>
+<rect x="52" y="91" width="216" height="37" rx="4" fill="#eaf1fc" stroke="none" stroke-width="1.8"/>
+<text x="160" y="116.48" font-size="22" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">receipt</text>
+<text x="160" y="157.78" font-size="17" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#142c40" font-weight="400">PK  receipt_id</text>
+<text x="160" y="178.78" font-size="17" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#142c40" font-weight="400">FK  app_id</text>
+<text x="160" y="199.78" font-size="17" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#142c40" font-weight="400">idem_key, digest</text>
+<rect x="51" y="527" width="218" height="130" rx="5" fill="#ffffff" stroke="#214d7c" stroke-width="2"/>
+<rect x="52" y="528" width="216" height="37" rx="4" fill="#eaf1fc" stroke="none" stroke-width="1.8"/>
+<text x="160" y="553.48" font-size="22" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">notice</text>
+<text x="160" y="594.78" font-size="17" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#142c40" font-weight="400">PK  notice_id</text>
+<text x="160" y="615.78" font-size="17" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#142c40" font-weight="400">FK  app_id</text>
+<text x="160" y="636.78" font-size="17" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#142c40" font-weight="400">template, status</text>
+<rect x="964" y="468" width="287" height="210" rx="7" fill="#f4f7fa" stroke="#bccad4" stroke-width="1.8"/>
+<text x="1107" y="504.12" font-size="18" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#142c40" font-weight="700">Cách đọc</text>
+<text x="1107" y="526.44" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#142c40" font-weight="400">Mũi tên đi từ cha đến con.</text>
+<text x="1107" y="546.44" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#142c40" font-weight="400">Số cạnh chỉ số bản ghi con</text>
+<text x="1107" y="566.44" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#142c40" font-weight="400">trên một bản ghi cha.</text>
+<text x="1107" y="586.44" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#142c40" font-weight="400"> </text>
+<text x="1107" y="606.44" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#142c40" font-weight="400">PK   Khóa chính</text>
+<text x="1107" y="626.44" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#142c40" font-weight="400">FK   Khóa ngoại</text>
+<text x="1107" y="646.44" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#142c40" font-weight="400">UQ   Giá trị duy nhất</text>
+<text x="16" y="751.44" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="start" fill="#142c40" font-weight="400">Chỉ hiển thị các trường liên kết và trường chính. FK có thể trống theo điều kiện trong từ điển. prev_id nối hai lệnh cùng hồ sơ và cùng loại.</text>
+</svg>

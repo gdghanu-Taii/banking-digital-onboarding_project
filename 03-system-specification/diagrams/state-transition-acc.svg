@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 680" width="1280" height="680"><title>Vòng đời xử lý mở tài khoản của một hồ sơ</title>
+<rect x="0" y="0" width="1280" height="680" rx="0" fill="#ffffff" stroke="none" stroke-width="1.8"/>
+<text x="16" y="31.82" font-size="23" font-family="Liberation Sans, Arial, sans-serif" text-anchor="start" fill="#142c40" font-weight="700">ST-ACC    Vòng đời xử lý mở tài khoản của một hồ sơ</text>
+<text x="1262" y="30.1" font-size="15" font-family="Liberation Sans, Arial, sans-serif" text-anchor="end" fill="#214d7c" font-weight="700">BANK-01-DOB   /   R1</text>
+<rect x="14" y="47" width="1252" height="1.7" rx="0" fill="#8fa2b3" stroke="none" stroke-width="1.8"/>
+<rect x="71.0" y="129.0" width="214" height="68" rx="10" fill="#edf4fe" stroke="#214d7c" stroke-width="2"/>
+<text x="178" y="169.12" font-size="18" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">S0   Kiểm tra mở</text>
+<rect x="360.0" y="129.0" width="214" height="68" rx="10" fill="#edf4fe" stroke="#214d7c" stroke-width="2"/>
+<text x="467" y="169.12" font-size="18" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">S1   Đủ điều kiện</text>
+<rect x="656.0" y="129.0" width="214" height="68" rx="10" fill="#edf4fe" stroke="#214d7c" stroke-width="2"/>
+<text x="763" y="169.12" font-size="18" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">S2   Chờ tạo CIF</text>
+<rect x="999.0" y="129.0" width="214" height="68" rx="10" fill="#edf4fe" stroke="#214d7c" stroke-width="2"/>
+<text x="1106" y="169.12" font-size="18" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">S3   Chờ mở</text>
+<rect x="71.0" y="340.0" width="214" height="68" rx="10" fill="#fff2dc" stroke="#8f460d" stroke-width="2"/>
+<text x="178" y="380.12" font-size="18" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#8f460d" font-weight="700">S6   Chờ rà soát</text>
+<rect x="71.0" y="526.0" width="214" height="68" rx="10" fill="#fceceb" stroke="#973a3b" stroke-width="2"/>
+<text x="178" y="566.12" font-size="18" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#973a3b" font-weight="700">S7   Đã dừng</text>
+<rect x="648.5" y="340.0" width="229" height="68" rx="10" fill="#fff2dc" stroke="#8f460d" stroke-width="2"/>
+<text x="763" y="380.12" font-size="18" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#8f460d" font-weight="700">S4   Chờ đối chiếu</text>
+<rect x="999.0" y="526.0" width="214" height="68" rx="10" fill="#e5f6ef" stroke="#006453" stroke-width="2"/>
+<text x="1106" y="566.12" font-size="18" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#006453" font-weight="700">S5   Đã mở</text>
+<circle cx="178" cy="81" r="9" stroke="none" stroke-width="2" fill="#142c40"/>
+<polyline points="178,90 178,129" fill="none" stroke="#142c40" stroke-width="2.2" stroke-linejoin="round" />
+<polygon points="173.16172083537248,118.01860415406442 182.83827916462752,118.01860415406442 178,129" fill="#142c40"/>
+<polyline points="285,163 360,163" fill="none" stroke="#006453" stroke-width="2.2" stroke-linejoin="round" />
+<polygon points="349.0186041540644,167.83827916462752 349.0186041540644,158.16172083537248 360,163" fill="#006453"/>
+<rect x="304.1015625" y="132.28" width="35.796875" height="21.44" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="322" y="148.44" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#006453" font-weight="700">Đạt</text>
+<polyline points="574,163 656,163" fill="none" stroke="#142c40" stroke-width="2.2" stroke-linejoin="round" />
+<polygon points="645.0186041540644,167.83827916462752 645.0186041540644,158.16172083537248 656,163" fill="#142c40"/>
+<rect x="578.5078125" y="132.28" width="72.984375" height="21.44" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="615" y="148.44" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#142c40" font-weight="700">Tạo mới</text>
+<polyline points="870,163 999,163" fill="none" stroke="#006453" stroke-width="2.2" stroke-linejoin="round" />
+<polygon points="988.0186041540644,167.83827916462752 988.0186041540644,158.16172083537248 999,163" fill="#006453"/>
+<rect x="902.203125" y="130.28" width="61.59375" height="21.44" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="933" y="146.44" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#006453" font-weight="700">Có CIF</text>
+<polyline points="467,129 467,82 1106,82 1106,129" fill="none" stroke="#006453" stroke-width="2.2" stroke-linejoin="round" />
+<polygon points="1101.1617208353725,118.01860415406442 1110.8382791646275,118.01860415406442 1106,129" fill="#006453"/>
+<rect x="665.640625" y="71.28" width="238.71875" height="21.44" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="785" y="87.44" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#006453" font-weight="700">Dùng lại CIF sau kiểm tra cuối</text>
+<polyline points="121,197 121,340" fill="none" stroke="#8f460d" stroke-width="2.2" stroke-linejoin="round" />
+<polygon points="116.16172083537248,329.0186041540644 125.83827916462752,329.0186041540644 121,340" fill="#8f460d"/>
+<rect x="71.390625" y="254.28" width="97.21875" height="21.44" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="120" y="270.44" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#8f460d" font-weight="700">Cần rà soát</text>
+<polyline points="233,340 233,197" fill="none" stroke="#214d7c" stroke-width="2.2" stroke-linejoin="round" />
+<polygon points="237.83827916462752,207.9813958459356 228.16172083537248,207.9813958459356 233,197" fill="#214d7c"/>
+<rect x="207.3828125" y="219.28" width="73.234375" height="21.44" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="244" y="235.44" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">Đã xử lý</text>
+<polyline points="71,163 28,163 28,560 71,560" fill="none" stroke="#973a3b" stroke-width="2.2" stroke-linejoin="round" />
+<polygon points="60.01860415406442,564.8382791646275 60.01860415406442,555.1617208353725 71,560" fill="#973a3b"/>
+<rect x="27.640625" y="451.28" width="52.71875" height="21.44" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="54" y="467.44" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#973a3b" font-weight="700">Dừng</text>
+<polyline points="178,408 178,526" fill="none" stroke="#973a3b" stroke-width="2.2" stroke-linejoin="round" />
+<polygon points="173.16172083537248,515.0186041540644 182.83827916462752,515.0186041540644 178,526" fill="#973a3b"/>
+<rect x="143.625" y="464.28" width="68.75" height="21.44" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="178" y="480.44" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#973a3b" font-weight="700">Từ chối</text>
+<polyline points="763,197 763,340" fill="none" stroke="#8f460d" stroke-width="2.2" stroke-linejoin="round" />
+<polygon points="758.1617208353725,329.0186041540644 767.8382791646275,329.0186041540644 763,340" fill="#8f460d"/>
+<rect x="711.046875" y="267.28" width="99.90625" height="21.44" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="761" y="283.44" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#8f460d" font-weight="700">CIF chưa rõ</text>
+<polyline points="1028,197 1028,374 877.5,374" fill="none" stroke="#8f460d" stroke-width="2.2" stroke-linejoin="round" />
+<polygon points="888.4813958459356,369.1617208353725 888.4813958459356,378.8382791646275 877.5,374" fill="#8f460d"/>
+<rect x="896.390625" y="363.95" width="93.21875" height="20.1" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="943" y="379.1" font-size="15" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#8f460d" font-weight="700">Mở chưa rõ</text>
+<polyline points="847,340 847,236 966,236 966,177 1002,177" fill="none" stroke="#006453" stroke-width="2.2" stroke-linejoin="round" />
+<polygon points="991.0186041540644,181.83827916462752 991.0186041540644,172.16172083537248 1002,177" fill="#006453"/>
+<rect x="864.9140625" y="225.95" width="84.171875" height="20.1" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="907" y="241.1" font-size="15" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#006453" font-weight="700">Đã tạo CIF</text>
+<polyline points="1154,197 1154,526" fill="none" stroke="#006453" stroke-width="2.2" stroke-linejoin="round" />
+<polygon points="1149.1617208353725,515.0186041540644 1158.8382791646275,515.0186041540644 1154,526" fill="#006453"/>
+<rect x="1104.15625" y="333.28" width="99.6875" height="21.44" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="1154" y="349.44" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#006453" font-weight="700">Core đã mở</text>
+<polyline points="763,408 763,560 999,560" fill="none" stroke="#006453" stroke-width="2.2" stroke-linejoin="round" />
+<polygon points="988.0186041540644,564.8382791646275 988.0186041540644,555.1617208353725 999,560" fill="#006453"/>
+<rect x="791.8046875" y="550.28" width="134.390625" height="21.44" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="859" y="566.44" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#006453" font-weight="700">Xác nhận đã mở</text>
+<polyline points="648.5,374 467,374 467,197" fill="none" stroke="#214d7c" stroke-width="2.2" stroke-linejoin="round" />
+<polygon points="471.8382791646275,207.9813958459356 462.1617208353725,207.9813958459356 467,197" fill="#214d7c"/>
+<rect x="389.390625" y="293.95" width="149.21875" height="20.1" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="464" y="309.1" font-size="15" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">Chưa ghi, T5 đạt lại</text>
+<polyline points="718,197 718,234 467,234" fill="none" stroke="#214d7c" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<polygon points="477.9813958459356,229.16172083537248 477.9813958459356,238.83827916462752 467,234" fill="#214d7c"/>
+<rect x="532.046875" y="222.28" width="107.90625" height="21.44" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="586" y="238.44" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">CIF chưa ghi</text>
+<polyline points="648.5,388 361,388 361,561 285,561" fill="none" stroke="#973a3b" stroke-width="2.2" stroke-linejoin="round" />
+<polygon points="295.9813958459356,556.1617208353725 295.9813958459356,565.8382791646275 285,561" fill="#973a3b"/>
+<rect x="296.7265625" y="464.28" width="150.546875" height="21.44" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="372" y="480.44" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#973a3b" font-weight="700">Không thể tiếp tục</text>
+<polyline points="678,408 678,454 842,454 842,408" fill="none" stroke="#8f460d" stroke-width="2.2" stroke-linejoin="round" />
+<polygon points="846.8382791646275,418.9813958459356 837.1617208353725,418.9813958459356 842,408" fill="#8f460d"/>
+<rect x="727.84375" y="443.28" width="72.3125" height="21.44" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="764" y="459.44" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#8f460d" font-weight="700">Chưa rõ</text>
+<polyline points="1213,163 1244,163 1244,618 467,618 467,374" fill="none" stroke="#214d7c" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<polygon points="471.8382791646275,384.9813958459356 462.1617208353725,384.9813958459356 467,374" fill="#214d7c"/>
+<rect x="622.296875" y="607.28" width="385.40625" height="21.44" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="815" y="623.44" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">Lệnh mở chắc chắn chưa ghi, đủ điều kiện xét lại</text>
+<text x="16" y="666.44" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="start" fill="#142c40" font-weight="400">Sơ đồ rút gọn. Chỉ xét lại lệnh chưa ghi nếu đã loại trừ khả năng ghi muộn. Xem điều kiện tại ST-15 và các ngoại lệ trong bảng ST.</text>
+</svg>

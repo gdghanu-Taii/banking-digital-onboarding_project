@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 728" width="1280" height="728"><title>Đối chiếu lệnh mở khi khách gửi lại</title>
+<rect x="0" y="0" width="1280" height="728" rx="0" fill="#ffffff" stroke="none" stroke-width="1.8"/>
+<text x="16" y="31.82" font-size="23" font-family="Liberation Sans, Arial, sans-serif" text-anchor="start" fill="#142c40" font-weight="700">SEQ-03    Đối chiếu lệnh mở khi khách gửi lại</text>
+<text x="1262" y="30.1" font-size="15" font-family="Liberation Sans, Arial, sans-serif" text-anchor="end" fill="#214d7c" font-weight="700">BANK-01-DOB   /   R1</text>
+<rect x="14" y="47" width="1252" height="1.7" rx="0" fill="#8fa2b3" stroke="none" stroke-width="1.8"/>
+<rect x="13.5" y="62.5" width="225" height="51" rx="10" fill="#edf4fe" stroke="#214d7c" stroke-width="2"/>
+<text x="126" y="94.12" font-size="18" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">Khách qua HSO</text>
+<polyline points="126,114 126,676" fill="none" stroke="#94a5b4" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<rect x="270.5" y="62.5" width="225" height="51" rx="10" fill="#e5f6ef" stroke="#006453" stroke-width="2"/>
+<text x="383" y="94.12" font-size="18" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#006453" font-weight="700">ACC</text>
+<polyline points="383,114 383,676" fill="none" stroke="#94a5b4" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<rect x="527.5" y="62.5" width="225" height="51" rx="10" fill="#edf4fe" stroke="#214d7c" stroke-width="2"/>
+<text x="640" y="94.12" font-size="18" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">KYC / Lịch</text>
+<polyline points="640,114 640,676" fill="none" stroke="#94a5b4" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<rect x="784.5" y="62.5" width="225" height="51" rx="10" fill="#edf4fe" stroke="#214d7c" stroke-width="2"/>
+<text x="897" y="94.12" font-size="18" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">Core Banking</text>
+<polyline points="897,114 897,676" fill="none" stroke="#94a5b4" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<rect x="1041.5" y="62.5" width="225" height="51" rx="10" fill="#edf4fe" stroke="#214d7c" stroke-width="2"/>
+<text x="1154" y="94.12" font-size="18" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">NTF</text>
+<polyline points="1154,114 1154,676" fill="none" stroke="#94a5b4" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<polyline points="383,158.0 897,158.0" fill="none" stroke="#214d7c" stroke-width="2.2" stroke-linejoin="round" />
+<polygon points="886.0186041540644,162.83827916462752 886.0186041540644,153.16172083537248 897,158.0" fill="#214d7c"/>
+<rect x="568.8515625" y="132.28" width="142.296875" height="21.44" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="640.0" y="148.44" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">01   A05 • MO-007</text>
+<rect x="805.421875" y="174.15384615384616" width="183.15625" height="33" rx="5" fill="#e7f3f0" stroke="#214d7c" stroke-width="1.4"/>
+<text x="897" y="195.59384615384616" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">02   Core ghi AC-007</text>
+<rect x="253.609375" y="213.30769230769232" width="258.78125" height="33" rx="5" fill="#fff5e6" stroke="#8f460d" stroke-width="1.4"/>
+<text x="383" y="234.74769230769232" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#8f460d" font-weight="700">03   Mất phản hồi • S4 từ 09:02</text>
+<polyline points="126,275.46153846153845 383,275.46153846153845" fill="none" stroke="#214d7c" stroke-width="2.2" stroke-linejoin="round" />
+<polygon points="372.0186041540644,280.299817626166 372.0186041540644,270.62325929691093 383,275.46153846153845" fill="#214d7c"/>
+<rect x="144.1796875" y="249.74153846153845" width="220.640625" height="21.44" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="254.5" y="265.90153846153845" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">04   A01 • Gửi lại đúng khóa</text>
+<polyline points="383,314.61538461538464 126,314.61538461538464" fill="none" stroke="#006453" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<polygon points="136.9813958459356,309.7771054507571 136.9813958459356,319.45366378001216 126,314.61538461538464" fill="#006453"/>
+<rect x="141.765625" y="288.8953846153846" width="225.46875" height="21.44" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="254.5" y="305.05538461538464" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#006453" font-weight="700">05   HS-0007 • Chờ xác nhận</text>
+<polyline points="640,353.7692307692308 383,353.7692307692308" fill="none" stroke="#006453" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<polygon points="393.9813958459356,348.93095160460325 393.9813958459356,358.6075099338583 383,353.7692307692308" fill="#006453"/>
+<rect x="393.2734375" y="328.04923076923075" width="236.453125" height="21.44" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="511.5" y="344.20923076923077" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#006453" font-weight="700">06   A09 • Lượt tra đã đến hạn</text>
+<polyline points="383,392.9230769230769 897,392.9230769230769" fill="none" stroke="#214d7c" stroke-width="2.2" stroke-linejoin="round" />
+<polygon points="886.0186041540644,397.7613560877044 886.0186041540644,388.0847977584494 897,392.9230769230769" fill="#214d7c"/>
+<rect x="525.6953125" y="367.2030769230769" width="228.609375" height="21.44" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="640.0" y="383.3630769230769" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">07   A06 • MO-007, loại OPEN</text>
+<polyline points="897,432.0769230769231 383,432.0769230769231" fill="none" stroke="#8f460d" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<polygon points="393.9813958459356,427.2386439122956 393.9813958459356,436.9152022415506 383,432.0769230769231" fill="#8f460d"/>
+<rect x="520.9140625" y="406.35692307692307" width="238.171875" height="21.44" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="640.0" y="422.5169230769231" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#8f460d" font-weight="700">08   Chưa có kết luận • Giữ S4</text>
+<polyline points="640,471.2307692307692 383,471.2307692307692" fill="none" stroke="#006453" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<polygon points="393.9813958459356,466.3924900661417 393.9813958459356,476.06904839539675 383,471.2307692307692" fill="#006453"/>
+<rect x="427.8984375" y="445.5107692307692" width="167.203125" height="21.44" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="511.5" y="461.6707692307692" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#006453" font-weight="700">09   A10 • Đủ 15 phút</text>
+<polyline points="897,510.38461538461536 383,510.38461538461536" fill="none" stroke="#006453" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<polygon points="393.9813958459356,505.54633621998784 393.9813958459356,515.2228945492428 383,510.38461538461536" fill="#006453"/>
+<rect x="508.40625" y="484.66461538461533" width="263.1875" height="21.44" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="640.0" y="500.82461538461536" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#006453" font-weight="700">10   A11 • EV-007 xác nhận đã mở</text>
+<rect x="200.8046875" y="526.5384615384615" width="364.390625" height="33" rx="5" fill="#e7f3f0" stroke="#214d7c" stroke-width="1.4"/>
+<text x="383" y="547.9784615384616" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">11   Ghi S5 và đóng việc trong một giao dịch</text>
+<polyline points="383,588.6923076923076 1154,588.6923076923076" fill="none" stroke="#214d7c" stroke-width="2.2" stroke-linejoin="round" />
+<polygon points="1143.0186041540644,593.5305868569351 1143.0186041540644,583.8540285276802 1154,588.6923076923076" fill="#214d7c"/>
+<rect x="700.0078125" y="562.9723076923076" width="136.984375" height="21.44" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="768.5" y="579.1323076923077" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">12   A12 • NT-007</text>
+<polyline points="897,627.8461538461538 383,627.8461538461538" fill="none" stroke="#006453" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<polygon points="393.9813958459356,623.0078746815263 393.9813958459356,632.6844330107813 383,627.8461538461538" fill="#006453"/>
+<rect x="541.6875" y="602.1261538461538" width="196.625" height="21.44" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="640.0" y="618.2861538461539" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#006453" font-weight="700">13   A11 • EV-007 đến lặp</text>
+<rect x="233.28125" y="644.0" width="299.4375" height="33" rx="5" fill="#e7f3f0" stroke="#214d7c" stroke-width="1.4"/>
+<text x="383" y="665.44" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">14   Bỏ tác động lặp, giữ nguyên S5</text>
+<text x="16" y="714.44" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="start" fill="#142c40" font-weight="400">Chuyển cấp không mở khóa. Nếu A06 và A11 trả cùng kết quả, chỉ lần đầu hợp lệ tạo bản ghi tài khoản và thông báo.</text>
+</svg>

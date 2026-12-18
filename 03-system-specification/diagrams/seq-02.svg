@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 728" width="1280" height="728"><title>Tạo CIF thành công nhưng mất phản hồi</title>
+<rect x="0" y="0" width="1280" height="728" rx="0" fill="#ffffff" stroke="none" stroke-width="1.8"/>
+<text x="16" y="31.82" font-size="23" font-family="Liberation Sans, Arial, sans-serif" text-anchor="start" fill="#142c40" font-weight="700">SEQ-02    Tạo CIF thành công nhưng mất phản hồi</text>
+<text x="1262" y="30.1" font-size="15" font-family="Liberation Sans, Arial, sans-serif" text-anchor="end" fill="#214d7c" font-weight="700">BANK-01-DOB   /   R1</text>
+<rect x="14" y="47" width="1252" height="1.7" rx="0" fill="#8fa2b3" stroke="none" stroke-width="1.8"/>
+<rect x="13.5" y="62.5" width="225" height="51" rx="10" fill="#edf4fe" stroke="#214d7c" stroke-width="2"/>
+<text x="126" y="94.12" font-size="18" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">HSO / Ứng dụng</text>
+<polyline points="126,114 126,676" fill="none" stroke="#94a5b4" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<rect x="270.5" y="62.5" width="225" height="51" rx="10" fill="#e5f6ef" stroke="#006453" stroke-width="2"/>
+<text x="383" y="94.12" font-size="18" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#006453" font-weight="700">ACC</text>
+<polyline points="383,114 383,676" fill="none" stroke="#94a5b4" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<rect x="527.5" y="62.5" width="225" height="51" rx="10" fill="#edf4fe" stroke="#214d7c" stroke-width="2"/>
+<text x="640" y="94.12" font-size="18" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">Bộ lập lịch</text>
+<polyline points="640,114 640,676" fill="none" stroke="#94a5b4" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<rect x="784.5" y="62.5" width="225" height="51" rx="10" fill="#edf4fe" stroke="#214d7c" stroke-width="2"/>
+<text x="897" y="94.12" font-size="18" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">Core Banking</text>
+<polyline points="897,114 897,676" fill="none" stroke="#94a5b4" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<rect x="1041.5" y="62.5" width="225" height="51" rx="10" fill="#edf4fe" stroke="#214d7c" stroke-width="2"/>
+<text x="1154" y="94.12" font-size="18" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">REV</text>
+<polyline points="1154,114 1154,676" fill="none" stroke="#94a5b4" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<polyline points="126,158.0 383,158.0" fill="none" stroke="#214d7c" stroke-width="2.2" stroke-linejoin="round" />
+<polygon points="372.0186041540644,162.83827916462752 372.0186041540644,153.16172083537248 383,158.0" fill="#214d7c"/>
+<rect x="180.671875" y="132.28" width="147.65625" height="21.44" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="254.5" y="148.44" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">01   A01 • HS-0008</text>
+<polyline points="383,200.41666666666666 897,200.41666666666666" fill="none" stroke="#214d7c" stroke-width="2.2" stroke-linejoin="round" />
+<polygon points="886.0186041540644,205.25494583129418 886.0186041540644,195.57838750203913 897,200.41666666666666" fill="#214d7c"/>
+<rect x="543.484375" y="174.69666666666666" width="193.03125" height="21.44" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="640.0" y="190.85666666666665" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">02   A03 • Sau khi T5 đạt</text>
+<polyline points="897,242.83333333333331 383,242.83333333333331" fill="none" stroke="#006453" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<polygon points="393.9813958459356,237.9950541687058 393.9813958459356,247.67161249796084 383,242.83333333333331" fill="#006453"/>
+<rect x="534.765625" y="217.11333333333332" width="210.46875" height="21.44" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="640.0" y="233.2733333333333" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#006453" font-weight="700">03   NONE • Có thể tạo CIF</text>
+<rect x="218.5859375" y="262.25" width="328.828125" height="33" rx="5" fill="#e7f3f0" stroke="#214d7c" stroke-width="1.4"/>
+<text x="383" y="283.69" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">04   Lưu CI-008, giữ quyền ghi duy nhất</text>
+<polyline points="383,327.66666666666663 897,327.66666666666663" fill="none" stroke="#214d7c" stroke-width="2.2" stroke-linejoin="round" />
+<polygon points="886.0186041540644,332.50494583129415 886.0186041540644,322.8283875020391 897,327.66666666666663" fill="#214d7c"/>
+<rect x="527.5546875" y="301.9466666666666" width="224.890625" height="21.44" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="640.0" y="318.1066666666666" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">05   A04 • Tạo CIF với CI-008</text>
+<rect x="193.2734375" y="347.0833333333333" width="379.453125" height="33" rx="5" fill="#fff5e6" stroke="#8f460d" stroke-width="1.4"/>
+<text x="383" y="368.5233333333333" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#8f460d" font-weight="700">06   Hết thời gian chờ • S2 sang S4, giữ CI-008</text>
+<polyline points="640,412.5 383,412.5" fill="none" stroke="#006453" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<polygon points="393.9813958459356,407.6617208353725 393.9813958459356,417.3382791646275 383,412.5" fill="#006453"/>
+<rect x="425.8515625" y="386.78" width="171.296875" height="21.44" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="511.5" y="402.94" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#006453" font-weight="700">07   A09 • Mở lượt tra</text>
+<polyline points="383,454.91666666666663 897,454.91666666666663" fill="none" stroke="#214d7c" stroke-width="2.2" stroke-linejoin="round" />
+<polygon points="886.0186041540644,459.75494583129415 886.0186041540644,450.0783875020391 897,454.91666666666663" fill="#214d7c"/>
+<rect x="540.359375" y="429.1966666666666" width="199.28125" height="21.44" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="640.0" y="445.3566666666666" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">08   A06 • CI-008, loại CIF</text>
+<polyline points="897,497.3333333333333 383,497.3333333333333" fill="none" stroke="#006453" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<polygon points="393.9813958459356,492.4950541687058 393.9813958459356,502.17161249796084 383,497.3333333333333" fill="#006453"/>
+<rect x="514.734375" y="471.6133333333333" width="250.53125" height="21.44" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="640.0" y="487.7733333333333" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#006453" font-weight="700">09   POSTED • Xác nhận CF-008</text>
+<rect x="224.8125" y="516.75" width="316.375" height="33" rx="5" fill="#e7f3f0" stroke="#214d7c" stroke-width="1.4"/>
+<text x="383" y="538.19" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">10   Gắn CF-008, đóng việc của CI-008</text>
+<polyline points="383,582.1666666666666 1154,582.1666666666666" fill="none" stroke="#214d7c" stroke-width="2.2" stroke-linejoin="round" />
+<polygon points="1143.0186041540644,587.0049458312941 1143.0186041540644,577.3283875020392 1154,582.1666666666666" fill="#214d7c"/>
+<rect x="595.421875" y="556.4466666666666" width="346.15625" height="21.44" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="768.5" y="572.6066666666667" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">11   A14 • Kiểm tra lại phiên bản và điều kiện</text>
+<polyline points="383,624.5833333333333 897,624.5833333333333" fill="none" stroke="#214d7c" stroke-width="2.2" stroke-linejoin="round" />
+<polygon points="886.0186041540644,629.4216124979607 886.0186041540644,619.7450541687058 897,624.5833333333333" fill="#214d7c"/>
+<rect x="453.25" y="598.8633333333332" width="373.5" height="21.44" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="640.0" y="615.0233333333333" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">12   A03 • Phải khớp CF-008 và còn đủ điều kiện</text>
+<polyline points="383,667.0 897,667.0" fill="none" stroke="#214d7c" stroke-width="2.2" stroke-linejoin="round" />
+<polygon points="886.0186041540644,671.8382791646275 886.0186041540644,662.1617208353725 897,667.0" fill="#214d7c"/>
+<rect x="515.2109375" y="641.28" width="249.578125" height="21.44" rx="4" fill="white" stroke="none" stroke-width="1.8"/>
+<text x="640.0" y="657.44" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="middle" fill="#214d7c" font-weight="700">13   A05 • Lệnh mở mới MO-008</text>
+<text x="16" y="714.44" font-size="16" font-family="Liberation Sans, Arial, sans-serif" text-anchor="start" fill="#142c40" font-weight="400">Nếu T5 chưa đạt sau khi có CIF, giữ CF-008 và chặn mở. MO-008 là lệnh khác loại, không phải lần gửi lại CI-008.</text>
+</svg>
